@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WindCompass</title>
+
+<style>
+#startCompass {
+    width: 100%;
+    padding: 16px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#compassStatus {
+    text-align: center;
+    font-size: 13px;
+    color: #667085;
+}
+.safety-warning {
+    background: #fff3e0;
+    border: 2px solid #e69a22;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 25px;
+    color: #713f12;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.safety-warning strong {
+    color: #b42318;
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #edf1f5;
+    color: #142b49;
+}
+
+.app {
+    max-width: 480px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 15px 0 20px;
+}
+
+h1 {
+    font-size: 25px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    margin-top: 7px;
+    color: #667085;
+    font-size: 14px;
+}
+
+/* WINDROSE */
+
+.compass {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 5px 25px #0002;
+    overflow: hidden;
+}
+
+.compass svg {
+    width: 100%;
+    height: 100%;
+}
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55%;
+    height: 55%;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.speed {
+    font-size: clamp(45px, 13vw, 75px);
+    font-weight: 700;
+    color: #111;
+    line-height: 1.1;
+}
+
+.unit {
+    font-size: 16px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.wind-info {
+    margin-top: 8px;
+    color: #1976d2;
+    font-size: 14px;
+}
+
+/* ANZEIGEKARTEN */
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 8px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0001;
+    min-height: 105px;
+}
+
+.label {
+    color: #888;
+    font-size: 14px;
+}
+
+.value {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.detail {
+    font-size: 13px;
+    margin-top: 5px;
+    color: #888;
+}
+
+.blue {
+    color: #1976d2;
+}
+
+.green {
+    color: #159447;
+}
+
+.orange {
+    color: #e58a00;
+}
+
+.red {
+    color: #d93025;
+}
+
+/* EINSTELLUNGEN */
+
+.controls {
+    background: white;
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.controls h3 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.control {
+    margin-top: 20px;
+}
+
+.control label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin-top: 15px;
+    accent-color: #1976d2;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <h1>WIND COMPASS</h1>
+    <div class="subtitle">
+        Flugplatz Rothenburg EDFR
+    </div>
+</header>
+
+<!-- WINDROSE -->
+
+<div class="compass">
+
+<svg viewBox="0 0 400 400">
+
+    <circle
+        cx="200"
+        cy="200"
+        r="188"
+        fill="none"
+        stroke="#d0d5dd"
+        stroke-width="2"
+    />
+
+    <g id="compassTicks"></g>
+
+    <g id="compassLabels"></g>
+
+    <!-- HEADING MARKIERUNG -->
+
+    <path
+        d="M200 10 L192 30 L208 30 Z"
+        fill="#d93025"
+    />
+
+    <!-- WINDPFEIL -->
+
+    <g id="windArrow">
+
+        <path
+            d="M200 45 L186 18 L214 18 Z"
+            fill="#1976d2"
+        />
+
+        <line
+            x1="200"
+            y1="45"
+            x2="200"
+            y2="82"
+            stroke="#1976d2"
+            stroke-width="5"
+            stroke-linecap="round"
+        />
+
+    </g>
+
+    <circle
+        cx="200"
+        cy="200"
+        r="115"
+        fill="white"
+        stroke="#e5e7eb"
+        stroke-width="2"
+    />
+
+</svg>
+
+<div class="center">
+
+    <div class="speed" id="speedDisplay">
+        15.2
+    </div>
+
+    <div class="unit">
+        KNOTS
+    </div>
+
+    <div class="wind-info" id="windInfo">
+        WIND 270°
+    </div>
+
+</div>
+
+</div>
+
+<!-- MESSWERTE -->
+
+<div class="cards">
+
+    <div class="card">
+
+        <div class="label">HEADING</div>
+
+        <div class="value blue" id="headingDisplay">
+            245°
+        </div>
+
+        <div class="detail">TRUE</div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="label">WIND</div>
+
+        <div class="value blue" id="windDisplay">
+            270°
+        </div>
+
+        <div class="detail">FROM</div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="label">CROSSWIND</div>
+
+        <div class="value orange" id="crosswindDisplay">
+            0 kt
+        </div>
+
+        <div class="detail" id="crosswindSide">
+            -
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="label" id="headwindTitle">
+            HEADWIND
+        </div>
+
+        <div class="value green" id="headwindDisplay">
+            0 kt
+        </div>
+
+        <div class="detail" id="headwindDetail">
+            Gegenwind
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EINSTELLUNGEN -->
+<div class="controls">
+
+    <h3>iPhone-Kompass</h3>
+
+    <button id="startCompass" type="button">
+        🧭 Kompass aktivieren
+    </button>
+
+    <p id="compassStatus">
+        Kompass noch nicht aktiviert
+    </p>
+
+</div>
+<div class="controls">
+
+<h3>Winddaten einstellen</h3>
+
+<div class="control">
+
+    <label>
+        <span>Heading</span>
+        <strong id="headingValue">245°</strong>
+    </label>
+
+    <input
+        type="range"
+        id="heading"
+        min="0"
+        max="359"
+        value="245"
+    >
+
+</div>
+
+<div class="control">
+
+    <label>
+        <span>Windrichtung</span>
+        <strong id="windDirectionValue">270°</strong>
+    </label>
+
+    <input
+        type="range"
+        id="windDirection"
+        min="0"
+        max="359"
+        value="270"
+    >
+
+</div>
+
+<div class="control">
+
+    <label>
+        <span>Windgeschwindigkeit</span>
+        <strong id="windSpeedValue">15.2 kt</strong>
+    </label>
+
+    <input
+        type="range"
+        id="windSpeed"
+        min="0"
+        max="50"
+        step="0.1"
+        value="15.2"
+    >
+
+</div>
+
+</div>
+
+<footer class="safety-warning">
+
+    <strong>⚠️ WICHTIGER SICHERHEITSHINWEIS</strong>
+
+    <p>
+        Diese App dient ausschliesslich zu Informations-,
+        Demonstrations- und Ausbildungszwecken.
+    </p>
+
+    <p>
+        <strong>
+            Nicht zur Navigation oder fuer flugbetriebliche
+            Entscheidungen waehrend eines tatsaechlichen
+            Fluges verwenden!
+        </strong>
+    </p>
+
+    <p>
+        Wind- und Kompassdaten koennen ungenau,
+        veraltet oder fehlerhaft sein.
+        Die App ersetzt keine zugelassenen
+        Navigationsinstrumente oder offiziellen
+        Luftfahrtwetterinformationen.
+    </p>
+
+</footer>
+
+</div>
+
+<script>
+
+// SVG-HILFSFUNKTION
+
+function svgElement(type, attributes) {
+
+    const element = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        type
+    );
+
+    for (const key in attributes) {
+        element.setAttribute(key, attributes[key]);
+    }
+
+    return element;
+}
+
+
+// KOMPASS-SKALA ERSTELLEN
+
+const ticks = document.getElementById("compassTicks");
+const labels = document.getElementById("compassLabels");
+
+for (let deg = 0; deg < 360; deg += 2) {
+
+    const major = deg % 30 === 0;
+    const medium = deg % 10 === 0;
+
+    const length = major ? 18 : medium ? 12 : 5;
+
+    const tick = svgElement("line", {
+
+        x1: 200,
+        y1: 16,
+        x2: 200,
+        y2: 16 + length,
+
+        stroke: major ? "#344054" : "#98a2b3",
+
+        "stroke-width": major ? 2 : 1,
+
+        transform: `rotate(${deg} 200 200)`
+
+    });
+
+    ticks.appendChild(tick);
+}
+
+
+// KOMPASS-BESCHRIFTUNG
+
+const directions = {
+    0: "N",
+    90: "E",
+    180: "S",
+    270: "W"
+};
+
+function drawLabels(heading) {
+
+    labels.innerHTML = "";
+
+    for (let deg = 0; deg < 360; deg += 30) {
+
+        const relative = (deg - heading) * Math.PI / 180;
+
+        const radius = 145;
+
+        const x = 200 + radius * Math.sin(relative);
+        const y = 200 - radius * Math.cos(relative);
+
+        const text = svgElement("text", {
+
+            x: x,
+            y: y,
+
+            "text-anchor": "middle",
+            "dominant-baseline": "middle",
+
+            "font-size": directions[deg] ? 20 : 13,
+
+            "font-weight": directions[deg] ? "bold" : "normal",
+
+            fill: deg === 0 ? "#d93025" : "#344054"
+
+        });
+
+        text.textContent = directions[deg] || deg;
+
+        labels.appendChild(text);
+    }
+}
+
+
+// WINDKOMPONENTEN BERECHNEN
+
+function update() {
+
+    const heading = Number(
+        document.getElementById("heading").value
+    );
+
+    const windDirection = Number(
+        document.getElementById("windDirection").value
+    );
+
+    const windSpeed = Number(
+        document.getElementById("windSpeed").value
+    );
+
+    const angle =
+        (windDirection - heading) * Math.PI / 180;
+
+    const headwind =
+        windSpeed * Math.cos(angle);
+
+    const crosswind =
+        windSpeed * Math.sin(angle);
+
+
+    // WINDGESCHWINDIGKEIT
+
+    document.getElementById("speedDisplay")
+        .textContent = windSpeed.toFixed(1);
+
+
+    // HEADING
+
+    document.getElementById("headingDisplay")
+        .textContent = heading + "°";
+
+
+    // WINDRICHTUNG
+
+    document.getElementById("windDisplay")
+        .textContent = windDirection + "°";
+
+    document.getElementById("windInfo")
+        .textContent = "WIND " + windDirection + "°";
+
+
+    // CROSSWIND
+
+    document.getElementById("crosswindDisplay")
+        .textContent =
+        Math.abs(crosswind).toFixed(1) + " kt";
+
+    let side = "Kein Seitenwind";
+
+    if (crosswind > 0.05) {
+        side = "Von rechts";
+    }
+
+    if (crosswind < -0.05) {
+        side = "Von links";
+    }
+
+    document.getElementById("crosswindSide")
+        .textContent = side;
+
+
+    // HEADWIND / TAILWIND
+
+    const title = document.getElementById("headwindTitle");
+
+    const display = document.getElementById("headwindDisplay");
+
+    const detail = document.getElementById("headwindDetail");
+
+    if (headwind >= 0) {
+
+        title.textContent = "HEADWIND";
+
+        display.textContent =
+            headwind.toFixed(1) + " kt";
+
+        display.className = "value green";
+
+        detail.textContent = "Gegenwind";
+
+    } else {
+
+        title.textContent = "TAILWIND";
+
+        display.textContent =
+            Math.abs(headwind).toFixed(1) + " kt";
+
+        display.className = "value red";
+
+        detail.textContent = "Rückenwind";
+
+    }
+
+
+    // WINDPFEIL ROTIEREN
+
+    const relativeDirection =
+        windDirection - heading;
+
+    document.getElementById("windArrow")
+        .setAttribute(
+            "transform",
+            `rotate(${relativeDirection} 200 200)`
+        );
+
+
+    // KOMPASS ROTIEREN
+
+    ticks.setAttribute(
+        "transform",
+        `rotate(${-heading} 200 200)`
+    );
+
+    drawLabels(heading);
+
+
+    // REGLERWERTE ANZEIGEN
+
+    document.getElementById("headingValue")
+        .textContent = heading + "°";
+
+    document.getElementById("windDirectionValue")
+        .textContent = windDirection + "°";
+
+    document.getElementById("windSpeedValue")
+        .textContent = windSpeed.toFixed(1) + " kt";
+
+}
+
+
+// EVENT-LISTENER
+
+document.querySelectorAll('input[type="range"]')
+    .forEach(input => {
+
+        input.addEventListener("input", update);
+
+    });
+
+// IPHONE-KOMPASS
+
+let compassActive = false;
+
+const compassButton =
+    document.getElementById("startCompass");
+
+const compassStatus =
+    document.getElementById("compassStatus");
+
+function handleOrientation(event) {
+
+    if (!compassActive) return;
+
+    let heading = event.webkitCompassHeading;
+
+    if (!Number.isFinite(heading)) {
+        compassStatus.textContent =
+            "Keine gültigen Kompassdaten verfügbar";
+        return;
+    }
+
+    heading = Math.round((heading + 360) % 360);
+
+    document.getElementById("heading").value = heading;
+
+    update();
+
+    compassStatus.textContent =
+        "Kompass aktiv: " + heading + "°";
+}
+
+compassButton.addEventListener("click", async () => {
+
+    if (!window.isSecureContext) {
+        compassStatus.textContent =
+            "HTTPS-Verbindung erforderlich";
+        return;
+    }
+
+    if (typeof DeviceOrientationEvent === "undefined") {
+        compassStatus.textContent =
+            "Kompass wird nicht unterstützt";
+        return;
+    }
+
+    try {
+
+        if (typeof DeviceOrientationEvent.requestPermission
+            === "function") {
+
+            const permission =
+                await DeviceOrientationEvent.requestPermission();
+
+            if (permission !== "granted") {
+                compassStatus.textContent =
+                    "Kompasszugriff nicht erlaubt";
+                return;
+            }
+        }
+
+        compassActive = true;
+
+        window.addEventListener(
+            "deviceorientation",
+            handleOrientation
+        );
+
+        compassButton.textContent =
+            "🧭 Kompass aktiviert";
+
+        compassStatus.textContent =
+            "Warte auf Kompassdaten ...";
+
+    } catch (error) {
+
+        compassStatus.textContent =
+            "Fehler beim Aktivieren des Kompasses";
+
+        console.error(error);
+    }
+});
+// START
+
+update();
+
+</script>
+
+</body>
+</html>
