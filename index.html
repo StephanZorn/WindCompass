@@ -6,8 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>WindCompass</title>
-
 <style>
+#dataWarning {
+    color: #b42318;
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 8px;
+    text-align: center;
+}
+
 #startCompass {
     width: 100%;
     padding: 16px;
@@ -121,7 +128,7 @@ h1 {
 
 .wind-info {
     margin-top: 8px;
-    color: #1976d2;
+    color: #e53935;
     font-size: 14px;
 }
 
@@ -207,6 +214,33 @@ input[type="range"] {
     accent-color: #1976d2;
 }
 
+.wind-source {
+    margin: 20px 0 25px;
+    padding: 15px;
+    background: #f3f6fa;
+    border-radius: 12px;
+}
+
+.wind-source label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.wind-source select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd3dd;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+#windSourceStatus {
+    margin-bottom: 0;
+    font-size: 13px;
+    color: #b42318;
+}
 
 
 </style>
@@ -242,33 +276,39 @@ input[type="range"] {
 
     <g id="compassLabels"></g>
 
-    <!-- HEADING MARKIERUNG -->
+   <!-- HEADING MARKIERUNG -->
 
-    <path
-        d="M200 10 L192 30 L208 30 Z"
-        fill="#d93025"
+<path
+    d="M200 10 L192 30 L208 30 Z"
+    fill="#1976d2"
+/>
+
+   
+    <!-- ROTER WINDRICHTUNGSPFEIL -->
+
+<g id="windArrow">
+
+    <!-- Pfeilschaft -->
+
+    <line
+        x1="200"
+        y1="18"
+        x2="200"
+        y2="65"
+        stroke="#e53935"
+        stroke-width="6"
+        stroke-linecap="round"
     />
 
-    <!-- WINDPFEIL -->
+    <!-- Pfeilspitze nach innen -->
 
-    <g id="windArrow">
+    <path
+        d="M184 60 L200 88 L216 60 Z"
+        fill="#e53935"
+    />
 
-        <path
-            d="M200 45 L186 18 L214 18 Z"
-            fill="#1976d2"
-        />
+</g>
 
-        <line
-            x1="200"
-            y1="45"
-            x2="200"
-            y2="82"
-            stroke="#1976d2"
-            stroke-width="5"
-            stroke-linecap="round"
-        />
-
-    </g>
 
     <circle
         cx="200"
@@ -291,13 +331,18 @@ input[type="range"] {
         KNOTS
     </div>
 
-    <div class="wind-info" id="windInfo">
-        WIND 270°
-    </div>
-
+<div class="wind-info" id="windInfo">
+    WIND 270°
 </div>
 
+<div id="dataWarning">
+    TESTWERTE – KEINE EDFR-MESSDATEN
 </div>
+
+</div> <!-- Ende center -->
+
+</div> <!-- Ende compass -->
+
 
 <!-- MESSWERTE -->
 
@@ -319,7 +364,7 @@ input[type="range"] {
 
         <div class="label">WIND</div>
 
-        <div class="value blue" id="windDisplay">
+        <div class="value red" id="windDisplay">
             270°
         </div>
 
@@ -376,7 +421,29 @@ input[type="range"] {
 <div class="controls">
 
 <h3>Winddaten einstellen</h3>
+<div class="wind-source">
 
+    <label for="windSource">
+        Winddatenquelle
+    </label>
+
+    <select id="windSource">
+
+        <option value="edfr">
+            EDFR automatisch
+        </option>
+
+        <option value="manual">
+            Manuelle Eingabe
+        </option>
+
+    </select>
+
+    <p id="windSourceStatus">
+        EDFR: Verbindung noch nicht eingerichtet
+    </p>
+
+</div>
 <div class="control">
 
     <label>
@@ -782,9 +849,60 @@ compassButton.addEventListener("click", async () => {
         console.error(error);
     }
 });
+
+// WINDDATENQUELLE
+
+const windSource =
+    document.getElementById("windSource");
+
+const windSourceStatus =
+    document.getElementById("windSourceStatus");
+
+const windDirectionSlider =
+    document.getElementById("windDirection");
+
+const windSpeedSlider =
+    document.getElementById("windSpeed");
+
+function updateWindSource() {
+
+    const manual = windSource.value === "manual";
+
+    windDirectionSlider.disabled = !manual;
+    windSpeedSlider.disabled = !manual;
+
+    if (manual) {
+
+        windSourceStatus.textContent =
+            "Manuelle Winddaten aktiv";
+
+        windSourceStatus.style.color = "#159447";
+
+    } else {
+
+        windSourceStatus.textContent =
+            "EDFR: Verbindung noch nicht eingerichtet";
+
+        windSourceStatus.style.color = "#b42318";
+    }
+
+    document.getElementById("dataWarning").textContent =
+        manual
+            ? "MANUELL EINGESTELLTE WINDDATEN"
+            : "TESTWERTE – KEINE EDFR-MESSDATEN";
+}
+
+windSource.addEventListener(
+    "change",
+    updateWindSource
+);
+
+updateWindSource();
+
 // START
 
 update();
+
 
 </script>
 
