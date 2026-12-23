@@ -106,7 +106,7 @@ h1 {
     width: 55%;
     height: 55%;
     border-radius: 50%;
-    background: white;
+    background: transparent;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -119,6 +119,7 @@ h1 {
     color: #111;
     line-height: 1.1;
 }
+
 
 .unit {
     font-size: 16px;
@@ -336,7 +337,44 @@ input[type="range"] {
         stroke="#d0d5dd"
         stroke-width="2"
     />
+<!-- FLUGPLATZ EDFR -->
 
+<g id="runwayRotation">
+
+    <image
+        id="runwayImage"
+        href="EDFR_Piste_ohne_Nummern.png"
+        x="45"
+        y="45"
+        width="310"
+        height="310"
+        opacity="0.50"
+        preserveAspectRatio="xMidYMid meet"
+        style="display:none"
+    />
+
+</g>
+<!-- PISTENBEZEICHNUNGEN EDFR -->
+
+<g id="runwayLabels">
+
+    <text
+        id="runway20"
+        text-anchor="middle"
+        font-size="16"
+        font-weight="bold"
+        fill="#344054"
+    >20</text>
+
+    <text
+        id="runway02"
+        text-anchor="middle"
+        font-size="16"
+        font-weight="bold"
+        fill="#344054"
+    >02</text>
+
+</g>
     <g id="compassTicks"></g>
 
     <g id="compassLabels"></g>
@@ -375,14 +413,7 @@ input[type="range"] {
 </g>
 
 
-    <circle
-        cx="200"
-        cy="200"
-        r="115"
-        fill="white"
-        stroke="#e5e7eb"
-        stroke-width="2"
-    />
+
 
 </svg>
 
@@ -716,7 +747,7 @@ function drawLabels(heading) {
 
         const relative = (deg - heading) * Math.PI / 180;
 
-        const radius = 145;
+        const radius = 175;
 
         const x = 200 + radius * Math.sin(relative);
         const y = 200 - radius * Math.cos(relative);
@@ -863,8 +894,39 @@ function update() {
         `rotate(${-heading} 200 200)`
     );
 
-    drawLabels(heading);
 
+// FLUGPLATZ EDFR MIT KOMPASS DREHEN
+// Korrektur der Pistenorientierung 02/20
+
+const runwayOffset = -8;
+
+document.getElementById("runwayRotation")
+    .setAttribute(
+        "transform",
+        `rotate(${runwayOffset - heading} 200 200)`
+    );
+    drawLabels(heading);
+// PISTENBEZEICHNUNGEN POSITIONIEREN
+
+function positionRunwayLabel(id, direction, heading) {
+
+    const relative =
+        (direction - heading) * Math.PI / 180;
+
+    const radius = 145;
+
+    const x = 200 + radius * Math.sin(relative);
+    const y = 200 - radius * Math.cos(relative);
+
+    const label = document.getElementById(id);
+
+    label.setAttribute("x", x);
+    label.setAttribute("y", y);
+    label.setAttribute("dominant-baseline", "middle");
+}
+
+positionRunwayLabel("runway20", 20, heading);
+positionRunwayLabel("runway02", 200, heading);
 
     // REGLERWERTE ANZEIGEN
 
@@ -1325,10 +1387,10 @@ updateWeatherAge();
                 "Messzeitpunkt: nicht verfügbar";
 
             dataWarning.textContent =
-                "KEINE GÜLTIGEN EDFR-MESSDATEN";
+                "KEINE GUELTIGEN EDFR-MESSDATEN";
 
             setWindStatus(
-                "EDFR: Wetterdaten nicht verfügbar"
+                "EDFR: Wetterdaten nicht verfuegbar"
             );
         }
 
@@ -1339,14 +1401,24 @@ updateWeatherAge();
 }
 
 // Betriebsart wechseln
+function updateRunwayVisibility() {
+document.getElementById("runwayLabels").style.display =
+    windSource.value === "edfr" ? "" : "none";
+    const runway =
+        document.getElementById("runwayImage");
 
+    runway.style.display =
+        windSource.value === "edfr"
+            ? ""
+            : "none";
+}
 function updateWindSource() {
 
     requestVersion++;
 
     const manual =
         windSource.value === "manual";
-
+updateRunwayVisibility();
     windDirectionSlider.disabled = !manual;
     windSpeedSlider.disabled = !manual;
 
