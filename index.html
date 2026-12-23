@@ -242,7 +242,72 @@ input[type="range"] {
     color: #b42318;
 }
 
+.weather-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
 
+.weather-cards .value {
+    font-size: 25px;
+}
+/* HINWEIS ZUR AKTUALITAET */
+
+.weather-notice {
+    background: #fff8e8;
+    border: 1px solid #e9b44c;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-top: 15px;
+    text-align: center;
+    color: #805500;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.weather-notice strong {
+    display: block;
+    font-size: 13px;
+    color: #a65d00;
+    margin-bottom: 5px;
+}
+
+.weather-notice p {
+    margin: 0;
+}
+/* WINDBOEEN */
+
+.gust-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.gust-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #d93025;
+    margin-top: 8px;
+}
+/* MESSZEIT UND DATENALTER */
+
+#weatherTimestamp {
+    font-size: 13px;
+    color: #344054;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+#weatherAge {
+    font-size: 13px;
+    font-weight: bold;
+    color: #b42318;
+    margin-top: 0;
+}
 </style>
 </head>
 
@@ -343,7 +408,20 @@ input[type="range"] {
 
 </div> <!-- Ende compass -->
 
+<!-- HINWEIS ZUR WINDDATENQUELLE -->
 
+<div id="weatherNotice" class="weather-notice">
+
+    <strong>⚠️ Keine Echtzeit-Wetterdaten</strong>
+
+    <p>
+        EDFR-Messwerte werden etwa alle 20 Minuten aktualisiert.
+        Abweichungen von den tatsaechlichen Wetterbedingungen
+        sind moeglich. Nicht fuer flugbetriebliche
+        Entscheidungen verwenden.
+    </p>
+
+</div>
 <!-- MESSWERTE -->
 
 <div class="cards">
@@ -403,7 +481,46 @@ input[type="range"] {
     </div>
 
 </div>
+<!-- WINDBOEEN -->
 
+<div class="gust-card">
+
+    <div class="label">GUSTS</div>
+
+    <div class="gust-value" id="gustDisplay">
+        -- kt
+    </div>
+
+    <div class="detail">
+        Windböen
+    </div>
+
+</div>
+<!-- ZUSAETZLICHE WETTERDATEN -->
+
+<div class="weather-cards">
+
+    <div class="card">
+        <div class="label">TEMPERATUR</div>
+        <div class="value" id="temperatureDisplay">-- °C</div>
+    </div>
+
+    <div class="card">
+        <div class="label">TAUPUNKT</div>
+        <div class="value" id="dewpointDisplay">-- °C</div>
+    </div>
+
+    <div class="card">
+        <div class="label">SPREAD</div>
+        <div class="value" id="spreadDisplay">-- °C</div>
+    </div>
+
+    <div class="card">
+        <div class="label">LUFTDRUCK</div>
+        <div class="value" id="pressureDisplay">--</div>
+    </div>
+
+</div>
 <!-- EINSTELLUNGEN -->
 <div class="controls">
 
@@ -442,7 +559,12 @@ input[type="range"] {
     <p id="windSourceStatus">
         EDFR: Verbindung noch nicht eingerichtet
     </p>
-
+<p id="weatherTimestamp">
+    Messzeitpunkt: noch keine Daten
+</p>
+<p id="weatherAge">
+    Datenalter: noch nicht verfügbar
+</p>
 </div>
 <div class="control">
 
@@ -849,8 +971,131 @@ compassButton.addEventListener("click", async () => {
         console.error(error);
     }
 });
+// EDFR-MESSZEIT FORMATIEREN
 
-// WINDDATENQUELLE
+function formatEDFRTime(timestamp) {
+
+    const parts = timestamp.split(" ");
+
+    if (parts.length !== 2) {
+        return "Messzeit unbekannt";
+    }
+
+    const dateParts = parts[0].split("-");
+
+    if (dateParts.length !== 3) {
+        return "Messzeit unbekannt";
+    }
+
+    const [year, month, day] = dateParts;
+
+    const time = parts[1].substring(0, 5);
+
+    return (
+        time + " Uhr | " +
+        day + "." + month + "." + year
+    );
+}
+// EDFR-DATENALTER BERECHNEN
+
+let edfrMeasurementTime = null;
+
+function parseEDFRTime(timestamp) {
+
+    const match = timestamp.match(
+        /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/
+    );
+
+    if (!match) return null;
+
+    const values = match.slice(1).map(Number);
+    const [year, month, day, hour, minute, second] = values;
+
+    const localAsUTC = Date.UTC(
+        year, month - 1, day, hour, minute, second
+    );
+
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Berlin",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    });
+
+    const candidates = [1, 2]
+        .map(offset => new Date(
+            localAsUTC - offset * 3600000
+        ))
+        .filter(date => {
+
+            const parts = Object.fromEntries(
+                formatter.formatToParts(date)
+                    .filter(p => p.type !== "literal")
+                    .map(p => [p.type, Number(p.value)])
+            );
+
+            return (
+                parts.year === year &&
+                parts.month === month &&
+                parts.day === day &&
+                parts.hour === hour &&
+                parts.minute === minute &&
+                parts.second === second
+            );
+        });
+
+    // Bei einer mehrdeutigen Zeitumstellung
+    // keine möglicherweise falsche Altersangabe.
+    return candidates.length === 1
+        ? candidates[0]
+        : null;
+}
+
+function updateWeatherAge() {
+
+    const display =
+        document.getElementById("weatherAge");
+
+    if (
+        windSource.value !== "edfr" ||
+        !edfrMeasurementTime
+    ) {
+        display.textContent =
+            "Datenalter: nicht verfügbar";
+        return;
+    }
+
+    const ageMinutes = Math.floor(
+        (Date.now() - edfrMeasurementTime.getTime()) / 60000
+    );
+
+    if (ageMinutes < 0) {
+        display.textContent =
+            "Messzeit liegt in der Zukunft – Zeit prüfen";
+        display.style.color = "#b42318";
+        return;
+    }
+
+    display.textContent =
+        "Datenalter: " + ageMinutes + " Minuten";
+
+    display.style.color =
+        ageMinutes > 30 ? "#b42318" : "#805500";
+
+    if (ageMinutes > 30) {
+        display.textContent += " ⚠️ Veraltete Messung";
+    }
+}
+// WINDDATENQUELLE UND EDFR-ABRUF
+
+const EDFR_API =
+    "https://acr-edfr.de/wp-json/edfr/v1/weather-live";
+
+const REFRESH_INTERVAL = 20 * 60 * 1000;
 
 const windSource =
     document.getElementById("windSource");
@@ -864,41 +1109,354 @@ const windDirectionSlider =
 const windSpeedSlider =
     document.getElementById("windSpeed");
 
+const weatherTimestamp =
+    document.getElementById("weatherTimestamp");
+
+const dataWarning =
+    document.getElementById("dataWarning");
+
+let refreshTimer = null;
+let requestRunning = false;
+let requestVersion = 0;
+let lastEDFRData = null;
+
+let manualWind = {
+    direction: Number(windDirectionSlider.value),
+    speed: Number(windSpeedSlider.value)
+};
+
+// Status anzeigen
+
+function setWindStatus(message, color = "#b42318") {
+    windSourceStatus.textContent = message;
+    windSourceStatus.style.color = color;
+}
+
+// Fehlende Messwerte kennzeichnen
+
+function clearEDFRDisplay() {
+    edfrMeasurementTime = null;
+
+document.getElementById("weatherAge")
+    .textContent = "Datenalter: nicht verfügbar";
+document.getElementById("weatherAge")
+    .style.color = "#b42318";
+    document.getElementById("gustDisplay")
+    .textContent = "-- kt";
+    document.getElementById("speedDisplay")
+        .textContent = "--";
+
+    document.getElementById("windDisplay")
+        .textContent = "--";
+
+    document.getElementById("windInfo")
+        .textContent = "WIND --";
+
+    document.getElementById("crosswindDisplay")
+        .textContent = "--";
+
+    document.getElementById("crosswindSide")
+        .textContent = "Keine Messdaten";
+
+    document.getElementById("headwindDisplay")
+        .textContent = "--";
+
+    document.getElementById("headwindTitle")
+        .textContent = "WINDKOMPONENTE";
+
+    document.getElementById("headwindDetail")
+        .textContent = "Keine Messdaten";
+
+    document.getElementById("windArrow")
+        .style.display = "none";
+
+    document.getElementById("temperatureDisplay")
+        .textContent = "-- °C";
+
+    document.getElementById("dewpointDisplay")
+        .textContent = "-- °C";
+
+    document.getElementById("spreadDisplay")
+        .textContent = "-- °C";
+
+    document.getElementById("pressureDisplay")
+        .textContent = "--";
+}
+
+// JSON-Daten prüfen
+
+function validateEDFRData(data) {
+
+    if (!data || typeof data !== "object") {
+        throw new Error("Ungültige API-Antwort");
+    }
+
+    const fields = [
+        "wind_dir",
+        "wind_speed",
+        "wind_gust",
+        "temp",
+        "dewpoint",
+        "bar"
+    ];
+
+    for (const field of fields) {
+
+        if (
+            typeof data[field] !== "number" ||
+            !Number.isFinite(data[field])
+        ) {
+            throw new Error(
+                "Ungültiger Messwert: " + field
+            );
+        }
+    }
+
+    if (
+        data.wind_dir < 0 ||
+        data.wind_dir > 360 ||
+        data.wind_speed < 0 ||
+        data.wind_speed > 200 ||
+        data.wind_gust < 0 ||
+        data.wind_gust > 250 ||
+        data.bar <= 0
+    ) {
+        throw new Error("Messwerte außerhalb des gültigen Bereichs");
+    }
+
+    if (
+        typeof data.generated !== "string" ||
+        !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/
+            .test(data.generated)
+    ) {
+        throw new Error("Ungültiger Messzeitpunkt");
+    }
+
+    return data;
+}
+
+// EDFR-Daten abrufen
+
+async function fetchEDFRWeather() {
+
+    if (
+        windSource.value !== "edfr" ||
+        requestRunning
+    ) {
+        return;
+    }
+
+    requestRunning = true;
+
+    const currentVersion = requestVersion;
+
+    setWindStatus("EDFR: Wetterdaten werden geladen ...",
+                  "#667085");
+
+    try {
+
+        const response = await fetch(EDFR_API, {
+            cache: "no-cache"
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "HTTP-Fehler " + response.status
+            );
+        }
+
+        const data = validateEDFRData(
+            await response.json()
+        );
+
+        // Manuelle Eingabe niemals überschreiben
+
+        if (
+            windSource.value !== "edfr" ||
+            currentVersion !== requestVersion
+        ) {
+            return;
+        }
+
+        lastEDFRData = data;
+        document.getElementById("gustDisplay")
+    .textContent =
+    
+    data.wind_gust.toFixed(1) + " kt";
+        windDirectionSlider.value =
+            data.wind_dir % 360;
+
+        windSpeedSlider.value =
+            data.wind_speed;
+
+        document.getElementById("windArrow")
+            .style.display = "";
+
+        update();
+
+        updateWeatherDetails(data);
+
+        weatherTimestamp.textContent =
+    "EDFR-Messung: " +
+    formatEDFRTime(data.generated);
+        edfrMeasurementTime = parseEDFRTime(data.generated);
+
+updateWeatherAge();
+        dataWarning.textContent =
+            "EDFR-MESSWERTE – KEINE ECHTZEITDATEN";
+
+        setWindStatus(
+            "EDFR: Gespeicherte Messwerte geladen",
+            "#159447"
+        );
+
+    } catch (error) {
+
+        console.error("EDFR-Fehler:", error);
+
+        if (
+            windSource.value === "edfr" &&
+            currentVersion === requestVersion
+        ) {
+
+            clearEDFRDisplay();
+
+            weatherTimestamp.textContent =
+                "Messzeitpunkt: nicht verfügbar";
+
+            dataWarning.textContent =
+                "KEINE GÜLTIGEN EDFR-MESSDATEN";
+
+            setWindStatus(
+                "EDFR: Wetterdaten nicht verfügbar"
+            );
+        }
+
+    } finally {
+
+        requestRunning = false;
+    }
+}
+
+// Betriebsart wechseln
+
 function updateWindSource() {
 
-    const manual = windSource.value === "manual";
+    requestVersion++;
+
+    const manual =
+        windSource.value === "manual";
 
     windDirectionSlider.disabled = !manual;
     windSpeedSlider.disabled = !manual;
 
+    if (refreshTimer !== null) {
+
+        clearInterval(refreshTimer);
+        refreshTimer = null;
+    }
+
     if (manual) {
 
-        windSourceStatus.textContent =
-            "Manuelle Winddaten aktiv";
+        document.getElementById("gustDisplay")
+    .textContent = "-- kt";
+    windDirectionSlider.value =
+            manualWind.direction;
 
-        windSourceStatus.style.color = "#159447";
+        windSpeedSlider.value =
+            manualWind.speed;
+
+        document.getElementById("windArrow")
+            .style.display = "";
+
+        dataWarning.textContent =
+            "MANUELL EINGESTELLTE WINDDATEN";
+
+        weatherTimestamp.textContent =
+            "Datenquelle: manuelle Eingabe";
+
+        setWindStatus(
+            "Manuelle Winddaten aktiv",
+            "#159447"
+        );
+
+        update();
 
     } else {
 
-        windSourceStatus.textContent =
-            "EDFR: Verbindung noch nicht eingerichtet";
+        clearEDFRDisplay();
 
-        windSourceStatus.style.color = "#b42318";
+        dataWarning.textContent =
+            "EDFR-DATEN WERDEN GELADEN";
+
+        weatherTimestamp.textContent =
+            "Messzeitpunkt: noch keine Daten";
+
+        fetchEDFRWeather();
+
+        refreshTimer = setInterval(
+            fetchEDFRWeather,
+            REFRESH_INTERVAL
+        );
     }
-
-    document.getElementById("dataWarning").textContent =
-        manual
-            ? "MANUELL EINGESTELLTE WINDDATEN"
-            : "TESTWERTE – KEINE EDFR-MESSDATEN";
 }
+
+// Manuelle Werte merken
+
+windDirectionSlider.addEventListener(
+    "input",
+    () => {
+        if (windSource.value === "manual") {
+            manualWind.direction =
+                Number(windDirectionSlider.value);
+        }
+    }
+);
+
+windSpeedSlider.addEventListener(
+    "input",
+    () => {
+        if (windSource.value === "manual") {
+            manualWind.speed =
+                Number(windSpeedSlider.value);
+        }
+    }
+);
 
 windSource.addEventListener(
     "change",
     updateWindSource
 );
 
-updateWindSource();
+// Beim Start EDFR verwenden
 
+updateWindSource();
+// ZUSAETZLICHE WETTERDATEN
+
+function updateWeatherDetails(data) {
+
+    const tempC = (data.temp - 32) * 5 / 9;
+    const dewC = (data.dewpoint - 32) * 5 / 9;
+    const spread = tempC - dewC;
+
+    document.getElementById("temperatureDisplay")
+        .textContent = tempC.toFixed(1) + " °C";
+
+    document.getElementById("dewpointDisplay")
+        .textContent = dewC.toFixed(1) + " °C";
+
+    document.getElementById("spreadDisplay")
+        .textContent = spread.toFixed(1) + " °C";
+
+    const pressureHPa = data.bar * 33.8639;
+
+document.getElementById("pressureDisplay")
+    .textContent =
+    pressureHPa.toFixed(1) + " hPa";
+}
+// Datenalter jede Minute aktualisieren
+
+setInterval(updateWeatherAge, 60000);
 // START
 
 update();
