@@ -747,7 +747,7 @@ function drawLabels(heading) {
 
         const relative = (deg - heading) * Math.PI / 180;
 
-        const radius = 175;
+        const radius = directions[deg] ? 150 : 155;
 
         const x = 200 + radius * Math.sin(relative);
         const y = 200 - radius * Math.cos(relative);
