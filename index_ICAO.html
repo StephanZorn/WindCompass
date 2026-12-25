@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WindCompass</title>
+<style>
+#dataWarning {
+    color: #b42318;
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 8px;
+    text-align: center;
+}
+
+#startCompass {
+    width: 100%;
+    padding: 16px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#compassStatus {
+    text-align: center;
+    font-size: 13px;
+    color: #667085;
+}
+.safety-warning {
+    background: #fff3e0;
+    border: 2px solid #e69a22;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 25px;
+    color: #713f12;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.safety-warning strong {
+    color: #b42318;
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #edf1f5;
+    color: #142b49;
+}
+
+.app {
+    max-width: 480px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 15px 0 20px;
+}
+
+h1 {
+    font-size: 25px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    margin-top: 7px;
+    color: #667085;
+    font-size: 14px;
+}
+
+/* WINDROSE */
+
+.compass {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 5px 25px #0002;
+    overflow: hidden;
+}
+
+.compass svg {
+    width: 100%;
+    height: 100%;
+}
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55%;
+    height: 55%;
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.speed {
+    font-size: clamp(45px, 13vw, 75px);
+    font-weight: 700;
+    color: #111;
+    line-height: 1.1;
+}
+
+
+.unit {
+    font-size: 16px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.wind-info {
+    margin-top: 8px;
+    color: #e53935;
+    font-size: 14px;
+}
+
+/* ANZEIGEKARTEN */
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 8px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0001;
+    min-height: 105px;
+}
+
+.label {
+    color: #888;
+    font-size: 14px;
+}
+
+.value {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.detail {
+    font-size: 13px;
+    margin-top: 5px;
+    color: #888;
+}
+
+.blue {
+    color: #1976d2;
+}
+
+.green {
+    color: #159447;
+}
+
+.orange {
+    color: #e58a00;
+}
+
+.red {
+    color: #d93025;
+}
+
+/* EINSTELLUNGEN */
+
+.controls {
+    background: white;
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.controls h3 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.control {
+    margin-top: 20px;
+}
+
+.control label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin-top: 15px;
+    accent-color: #1976d2;
+}
+
+.wind-source {
+    margin: 20px 0 25px;
+    padding: 15px;
+    background: #f3f6fa;
+    border-radius: 12px;
+}
+
+.wind-source label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.wind-source select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd3dd;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+#windSourceStatus {
+    margin-bottom: 0;
+    font-size: 13px;
+    color: #b42318;
+}
+
+.weather-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.weather-cards .value {
+    font-size: 25px;
+}
+/* HINWEIS ZUR AKTUALITAET */
+
+.weather-notice {
+    background: #fff8e8;
+    border: 1px solid #e9b44c;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-top: 15px;
+    text-align: center;
+    color: #805500;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.weather-notice strong {
+    display: block;
+    font-size: 13px;
+    color: #a65d00;
+    margin-bottom: 5px;
+}
+
+.weather-notice p {
+    margin: 0;
+}
+/* WINDBOEEN */
+
+.gust-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.gust-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #d93025;
+    margin-top: 8px;
+}
+/* MESSZEIT UND DATENALTER */
+
+#weatherTimestamp {
+    font-size: 13px;
+    color: #344054;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+#weatherAge {
+    font-size: 13px;
+    font-weight: bold;
+    color: #b42318;
+    margin-top: 0;
+}
+
+.airport-panel {background:#f3f6fa;border-radius:12px;padding:15px;margin:14px 0}
+.airport-panel label {display:block;font-weight:bold;margin:10px 0 6px}
+.airport-panel input,.airport-panel select {width:100%;padding:11px;font-size:16px;border:1px solid #ccd3dd;border-radius:8px;background:white}
+.airport-panel small {display:block;color:#667085;margin-top:8px;line-height:1.4}
+#airportResults {margin:5px 0;padding:0;list-style:none;max-height:190px;overflow:auto}
+#airportResults button {width:100%;text-align:left;padding:10px;border:1px solid #d0d5dd;background:white;cursor:pointer}
+#airportResults button:focus-visible {outline:3px solid #1976d2}
+#airportStatus {font-size:13px;color:#667085;margin-top:9px}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <h1>WIND COMPASS</h1>
+    <div class="subtitle">
+        <span id="airportSubtitle">Flugplatz Rothenburg EDFR</span>
+    </div>
+</header>
+
+<!-- WINDROSE -->
+
+<div class="compass">
+
+<svg viewBox="0 0 400 400">
+
+    <circle
+        cx="200"
+        cy="200"
+        r="188"
+        fill="none"
+        stroke="#d0d5dd"
+        stroke-width="2"
+    />
+<!-- FLUGPLATZ EDFR -->
+
+<g id="runwayRotation">
+
+    <image
+        id="runwayImage"
+        href="EDFR_Piste_ohne_Nummern.png"
+        x="45"
+        y="45"
+        width="310"
+        height="310"
+        opacity="0.50"
+        preserveAspectRatio="xMidYMid meet"
+        style="display:none"
+    />
+
+</g>
+<!-- GEWAEHLTE FLUGPLATZPISTE: geografische Ausrichtung -->
+<g id="selectedRunway" style="display:none">
+  <line id="selectedRunwayLine" x1="200" y1="65" x2="200" y2="335" stroke="#7c8490" stroke-width="13" stroke-linecap="round"/>
+  <text id="selectedRunwayNear" x="200" y="55" text-anchor="middle" font-size="17" font-weight="bold" fill="#344054"></text>
+  <text id="selectedRunwayFar" x="200" y="352" text-anchor="middle" font-size="17" font-weight="bold" fill="#344054"></text>
+</g>
+<!-- PISTENBEZEICHNUNGEN EDFR -->
+
+<g id="runwayLabels">
+
+    <text
+        id="runway20"
+        text-anchor="middle"
+        font-size="16"
+        font-weight="bold"
+        fill="#344054"
+    >20</text>
+
+    <text
+        id="runway02"
+        text-anchor="middle"
+        font-size="16"
+        font-weight="bold"
+        fill="#344054"
+    >02</text>
+
+</g>
+    <g id="compassTicks"></g>
+
+    <g id="compassLabels"></g>
+
+   <!-- HEADING MARKIERUNG -->
+
+<path
+    d="M200 10 L192 30 L208 30 Z"
+    fill="#1976d2"
+/>
+
+   
+    <!-- ROTER WINDRICHTUNGSPFEIL -->
+
+<g id="windArrow">
+
+    <!-- Pfeilschaft -->
+
+    <line
+        x1="200"
+        y1="18"
+        x2="200"
+        y2="65"
+        stroke="#e53935"
+        stroke-width="6"
+        stroke-linecap="round"
+    />
+
+    <!-- Pfeilspitze nach innen -->
+
+    <path
+        d="M184 60 L200 88 L216 60 Z"
+        fill="#e53935"
+    />
+
+</g>
+
+
+
+
+</svg>
+
+<div class="center">
+
+    <div class="speed" id="speedDisplay">
+        15.2
+    </div>
+
+    <div class="unit">
+        KNOTS
+    </div>
+
+<div class="wind-info" id="windInfo">
+    WIND 270°
+</div>
+
+<div id="dataWarning">
+    TESTWERTE – KEINE EDFR-MESSDATEN
+</div>
+
+</div> <!-- Ende center -->
+
+</div> <!-- Ende compass -->
+
+<!-- HINWEIS ZUR WINDDATENQUELLE -->
+
+<div id="weatherNotice" class="weather-notice">
+
+    <strong id="weatherNoticeTitle">
+        ⚠️ Keine Echtzeit-Wetterdaten
+    </strong>
+
+    <p id="weatherNoticeText">
+        EDFR-Messwerte werden etwa alle 20 Minuten aktualisiert.
+        Abweichungen von den tatsächlichen Wetterbedingungen
+        sind möglich. Nicht für flugbetriebliche
+        Entscheidungen verwenden.
+    </p>
+
+</div>
+<!-- MESSWERTE -->
+
+<div class="cards">
+
+    <div class="card">
+
+        <div class="label">HEADING</div>
+
+        <div class="value blue" id="headingDisplay">
+            245°
+        </div>
+
+        <div class="detail">TRUE</div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="label">WIND</div>
+
+        <div class="value red" id="windDisplay">
+            270°
+        </div>
+
+        <div class="detail">FROM</div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="label">CROSSWIND</div>
+
+        <div class="value orange" id="crosswindDisplay">
+            0 kt
+        </div>
+
+        <div class="detail" id="crosswindSide">
+            -
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="label" id="headwindTitle">
+            HEADWIND
+        </div>
+
+        <div class="value green" id="headwindDisplay">
+            0 kt
+        </div>
+
+        <div class="detail" id="headwindDetail">
+            Gegenwind
+        </div>
+
+    </div>
+
+</div>
+<!-- WINDBOEEN -->
+
+<div class="gust-card">
+
+    <div class="label">GUSTS</div>
+
+    <div class="gust-value" id="gustDisplay">
+        -- kt
+    </div>
+
+    <div class="detail">
+        Windböen
+    </div>
+
+</div>
+<!-- ZUSAETZLICHE WETTERDATEN -->
+
+<div class="weather-cards">
+
+    <div class="card">
+        <div class="label">TEMPERATUR</div>
+        <div class="value" id="temperatureDisplay">-- °C</div>
+    </div>
+
+    <div class="card">
+        <div class="label">TAUPUNKT</div>
+        <div class="value" id="dewpointDisplay">-- °C</div>
+    </div>
+
+    <div class="card">
+        <div class="label">SPREAD</div>
+        <div class="value" id="spreadDisplay">-- °C</div>
+    </div>
+
+    <div class="card">
+        <div class="label">LUFTDRUCK</div>
+        <div class="value" id="pressureDisplay">--</div>
+    </div>
+
+</div>
+<!-- EINSTELLUNGEN -->
+<div class="controls">
+
+    <h3>iPhone-Kompass</h3>
+
+    <button id="startCompass" type="button">
+        🧭 Kompass aktivieren
+    </button>
+
+    <p id="compassStatus">
+        Kompass noch nicht aktiviert
+    </p>
+
+</div>
+<div class="controls">
+
+<h3>Winddaten einstellen</h3>
+<div class="wind-source">
+
+    <label for="windSource">
+        Winddatenquelle
+    </label>
+
+    <select id="windSource">
+
+        <option value="edfr">
+            EDFR automatisch
+        </option>
+
+        <option value="airport">Flugplatzwetter (Open-Meteo)</option>
+        <option value="manual">
+            Manuelle Eingabe
+        </option>
+
+    </select>
+
+    <p id="windSourceStatus">
+        EDFR: Verbindung noch nicht eingerichtet
+    </p>
+<p id="weatherTimestamp">
+    Messzeitpunkt: noch keine Daten
+</p>
+<p id="weatherAge">
+    Datenalter: noch nicht verfügbar
+</p>
+</div>
+<div class="airport-panel" id="airportPanel" hidden>
+  <label for="airportSearch">ICAO-Kennung oder Flugplatzname</label>
+  <input id="airportSearch" type="search" placeholder="z. B. EDN oder Nürnberg" autocomplete="off" aria-controls="airportResults" aria-expanded="false">
+  <ul id="airportResults"></ul>
+  <label for="airportRunway">Piste / Betriebsrichtung</label>
+  <select id="airportRunway" disabled><option>Flugplatz auswählen</option></select>
+  <div id="airportStatus" role="status" aria-live="polite">Flugplatzdaten werden geladen ...</div>
+  <small>Nur Demonstration. Flugplatzdaten sind nicht amtlich geprüft. Windwerte in diesem Modus manuell einstellen.</small>
+</div>
+<div class="control">
+
+    <label>
+        <span>Heading</span>
+        <strong id="headingValue">245°</strong>
+    </label>
+
+    <input
+        type="range"
+        id="heading"
+        min="0"
+        max="359"
+        value="245"
+    >
+
+</div>
+
+<div class="control">
+
+    <label>
+        <span>Windrichtung</span>
+        <strong id="windDirectionValue">270°</strong>
+    </label>
+
+    <input
+        type="range"
+        id="windDirection"
+        min="0"
+        max="359"
+        value="270"
+    >
+
+</div>
+
+<div class="control">
+
+    <label>
+        <span>Windgeschwindigkeit</span>
+        <strong id="windSpeedValue">15.2 kt</strong>
+    </label>
+
+    <input
+        type="range"
+        id="windSpeed"
+        min="0"
+        max="50"
+        step="0.1"
+        value="15.2"
+    >
+
+</div>
+
+</div>
+
+<footer class="safety-warning">
+
+    <strong>⚠️ WICHTIGER SICHERHEITSHINWEIS</strong>
+
+    <p>
+        Diese App dient ausschliesslich zu Informations-,
+        Demonstrations- und Ausbildungszwecken.
+    </p>
+
+    <p>
+        <strong>
+            Nicht zur Navigation oder fuer flugbetriebliche
+            Entscheidungen waehrend eines tatsaechlichen
+            Fluges verwenden!
+        </strong>
+    </p>
+
+    <p>
+        Wind- und Kompassdaten koennen ungenau,
+        veraltet oder fehlerhaft sein.
+        Die App ersetzt keine zugelassenen
+        Navigationsinstrumente oder offiziellen
+        Luftfahrtwetterinformationen.
+    </p>
+
+</footer>
+
+</div>
+
+<script>
+
+// SVG-HILFSFUNKTION
+
+function svgElement(type, attributes) {
+
+    const element = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        type
+    );
+
+    for (const key in attributes) {
+        element.setAttribute(key, attributes[key]);
+    }
+
+    return element;
+}
+
+
+// KOMPASS-SKALA ERSTELLEN
+
+const ticks = document.getElementById("compassTicks");
+const labels = document.getElementById("compassLabels");
+
+for (let deg = 0; deg < 360; deg += 2) {
+
+    const major = deg % 30 === 0;
+    const medium = deg % 10 === 0;
+
+    const length = major ? 18 : medium ? 12 : 5;
+
+    const tick = svgElement("line", {
+
+        x1: 200,
+        y1: 16,
+        x2: 200,
+        y2: 16 + length,
+
+        stroke: major ? "#344054" : "#98a2b3",
+
+        "stroke-width": major ? 2 : 1,
+
+        transform: `rotate(${deg} 200 200)`
+
+    });
+
+    ticks.appendChild(tick);
+}
+
+
+// KOMPASS-BESCHRIFTUNG
+
+const directions = {
+    0: "N",
+    90: "E",
+    180: "S",
+    270: "W"
+};
+
+function drawLabels(heading) {
+
+    labels.innerHTML = "";
+
+    for (let deg = 0; deg < 360; deg += 30) {
+
+        const relative = (deg - heading) * Math.PI / 180;
+
+        const radius = directions[deg] ? 150 : 155;
+
+        const x = 200 + radius * Math.sin(relative);
+        const y = 200 - radius * Math.cos(relative);
+
+        const text = svgElement("text", {
+
+            x: x,
+            y: y,
+
+            "text-anchor": "middle",
+            "dominant-baseline": "middle",
+
+            "font-size": directions[deg] ? 20 : 13,
+
+            "font-weight": directions[deg] ? "bold" : "normal",
+
+            fill: deg === 0 ? "#d93025" : "#344054"
+
+        });
+
+        text.textContent = directions[deg] || deg;
+
+        labels.appendChild(text);
+    }
+}
+
+
+// WINDKOMPONENTEN BERECHNEN
+
+function update() {
+
+    const heading = Number(
+        document.getElementById("heading").value
+    );
+
+    const windDirection = Number(
+        document.getElementById("windDirection").value
+    );
+
+    const windSpeed = Number(
+        document.getElementById("windSpeed").value
+    );
+
+    const angle =
+        (windDirection - heading) * Math.PI / 180;
+
+    const headwind =
+        windSpeed * Math.cos(angle);
+
+    const crosswind =
+        windSpeed * Math.sin(angle);
+
+
+    // WINDGESCHWINDIGKEIT
+
+    document.getElementById("speedDisplay")
+        .textContent = windSpeed.toFixed(1);
+
+
+    // HEADING
+
+    document.getElementById("headingDisplay")
+        .textContent = heading + "°";
+
+
+    // WINDRICHTUNG
+
+    document.getElementById("windDisplay")
+        .textContent = windDirection + "°";
+
+    document.getElementById("windInfo")
+        .textContent = "WIND " + windDirection + "°";
+
+
+    // CROSSWIND
+
+    document.getElementById("crosswindDisplay")
+        .textContent =
+        Math.abs(crosswind).toFixed(1) + " kt";
+
+    let side = "Kein Seitenwind";
+
+    if (crosswind > 0.05) {
+        side = "Von rechts";
+    }
+
+    if (crosswind < -0.05) {
+        side = "Von links";
+    }
+
+    document.getElementById("crosswindSide")
+        .textContent = side;
+
+
+    // HEADWIND / TAILWIND
+
+    const title = document.getElementById("headwindTitle");
+
+    const display = document.getElementById("headwindDisplay");
+
+    const detail = document.getElementById("headwindDetail");
+
+    if (headwind >= 0) {
+
+        title.textContent = "HEADWIND";
+
+        display.textContent =
+            headwind.toFixed(1) + " kt";
+
+        display.className = "value green";
+
+        detail.textContent = "Gegenwind";
+
+    } else {
+
+        title.textContent = "TAILWIND";
+
+        display.textContent =
+            Math.abs(headwind).toFixed(1) + " kt";
+
+        display.className = "value red";
+
+        detail.textContent = "Rückenwind";
+
+    }
+
+
+    // WINDPFEIL ROTIEREN
+
+    const relativeDirection =
+        windDirection - heading;
+
+    document.getElementById("windArrow")
+        .setAttribute(
+            "transform",
+            `rotate(${relativeDirection} 200 200)`
+        );
+
+
+    // KOMPASS ROTIEREN
+
+    ticks.setAttribute(
+        "transform",
+        `rotate(${-heading} 200 200)`
+    );
+
+
+// EDFR-Bild oder ausgewählte Piste mit dem Kompass drehen
+const runwayOffset = -8;
+document.getElementById("runwayRotation").setAttribute("transform",`rotate(${runwayOffset-heading} 200 200)`);
+drawLabels(heading);
+function positionRunwayLabel(id,direction,heading) {
+    const relative=(direction-heading)*Math.PI/180;
+    const x=200+145*Math.sin(relative),y=200-145*Math.cos(relative);
+    const label=document.getElementById(id);
+    label.setAttribute("x",x);label.setAttribute("y",y);
+    label.setAttribute("dominant-baseline","middle");
+}
+positionRunwayLabel("runway20",20,heading);
+positionRunwayLabel("runway02",200,heading);
+updateSelectedRunway(heading);
+
+    // REGLERWERTE ANZEIGEN
+
+    document.getElementById("headingValue")
+        .textContent = heading + "°";
+
+    document.getElementById("windDirectionValue")
+        .textContent = windDirection + "°";
+
+    document.getElementById("windSpeedValue")
+        .textContent = windSpeed.toFixed(1) + " kt";
+
+}
+
+
+// EVENT-LISTENER
+
+document.querySelectorAll('input[type="range"]')
+    .forEach(input => {
+
+        input.addEventListener("input", update);
+
+    });
+
+// IPHONE-KOMPASS
+
+let compassActive = false;
+
+const compassButton =
+    document.getElementById("startCompass");
+
+const compassStatus =
+    document.getElementById("compassStatus");
+
+function handleOrientation(event) {
+
+    if (!compassActive) return;
+
+    let heading = event.webkitCompassHeading;
+
+    if (!Number.isFinite(heading)) {
+        compassStatus.textContent =
+            "Keine gültigen Kompassdaten verfügbar";
+        return;
+    }
+
+    heading = Math.round((heading + 360) % 360);
+
+    document.getElementById("heading").value = heading;
+
+    update();
+
+    compassStatus.textContent =
+        "Kompass aktiv: " + heading + "°";
+}
+
+compassButton.addEventListener("click", async () => {
+
+    if (!window.isSecureContext) {
+        compassStatus.textContent =
+            "HTTPS-Verbindung erforderlich";
+        return;
+    }
+
+    if (typeof DeviceOrientationEvent === "undefined") {
+        compassStatus.textContent =
+            "Kompass wird nicht unterstützt";
+        return;
+    }
+
+    try {
+
+        if (typeof DeviceOrientationEvent.requestPermission
+            === "function") {
+
+            const permission =
+                await DeviceOrientationEvent.requestPermission();
+
+            if (permission !== "granted") {
+                compassStatus.textContent =
+                    "Kompasszugriff nicht erlaubt";
+                return;
+            }
+        }
+
+        compassActive = true;
+
+        window.addEventListener(
+            "deviceorientation",
+            handleOrientation
+        );
+
+        compassButton.textContent =
+            "🧭 Kompass aktiviert";
+
+        compassStatus.textContent =
+            "Warte auf Kompassdaten ...";
+
+    } catch (error) {
+
+        compassStatus.textContent =
+            "Fehler beim Aktivieren des Kompasses";
+
+        console.error(error);
+    }
+});
+// EDFR-MESSZEIT FORMATIEREN
+
+function formatEDFRTime(timestamp) {
+
+    const parts = timestamp.split(" ");
+
+    if (parts.length !== 2) {
+        return "Messzeit unbekannt";
+    }
+
+    const dateParts = parts[0].split("-");
+
+    if (dateParts.length !== 3) {
+        return "Messzeit unbekannt";
+    }
+
+    const [year, month, day] = dateParts;
+
+    const time = parts[1].substring(0, 5);
+
+    return (
+        time + " Uhr | " +
+        day + "." + month + "." + year
+    );
+}
+// EDFR-DATENALTER BERECHNEN
+
+let edfrMeasurementTime = null;
+let openMeteoMeasurementTime = null;
+
+function parseEDFRTime(timestamp) {
+
+    const match = timestamp.match(
+        /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/
+    );
+
+    if (!match) return null;
+
+    const values = match.slice(1).map(Number);
+    const [year, month, day, hour, minute, second] = values;
+
+    const localAsUTC = Date.UTC(
+        year, month - 1, day, hour, minute, second
+    );
+
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Berlin",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    });
+
+    const candidates = [1, 2]
+        .map(offset => new Date(
+            localAsUTC - offset * 3600000
+        ))
+        .filter(date => {
+
+            const parts = Object.fromEntries(
+                formatter.formatToParts(date)
+                    .filter(p => p.type !== "literal")
+                    .map(p => [p.type, Number(p.value)])
+            );
+
+            return (
+                parts.year === year &&
+                parts.month === month &&
+                parts.day === day &&
+                parts.hour === hour &&
+                parts.minute === minute &&
+                parts.second === second
+            );
+        });
+
+    // Bei einer mehrdeutigen Zeitumstellung
+    // keine möglicherweise falsche Altersangabe.
+    return candidates.length === 1
+        ? candidates[0]
+        : null;
+}
+
+function updateWeatherAge() {
+
+    const display =
+        document.getElementById("weatherAge");
+    const measurementTime =
+    windSource.value === "edfr"
+        ? edfrMeasurementTime
+        : windSource.value === "airport"
+            ? openMeteoMeasurementTime
+            : null;
+    if (
+    !measurementTime ||
+    !Number.isFinite(measurementTime.getTime())
+) {
+        display.textContent =
+            "Datenalter: nicht verfügbar";
+        return;
+    }
+
+    const ageMinutes = Math.floor(
+        (Date.now() - measurementTime.getTime()) / 60000
+    );
+
+    if (ageMinutes < 0) {
+        display.textContent =
+            "Messzeit liegt in der Zukunft – Zeit prüfen";
+        display.style.color = "#b42318";
+        return;
+    }
+
+    display.textContent =
+        "Datenalter: " + ageMinutes + " Minuten";
+
+    display.style.color =
+        ageMinutes > 30 ? "#b42318" : "#805500";
+
+    if (ageMinutes > 30) {
+        display.textContent += " ⚠️ Veraltete Messung";
+    }
+}
+// WINDDATENQUELLE UND EDFR-ABRUF
+
+const EDFR_API =
+    "https://acr-edfr.de/wp-json/edfr/v1/weather-live";
+
+const REFRESH_INTERVAL = 20 * 60 * 1000;
+
+const windSource =
+    document.getElementById("windSource");
+
+const windSourceStatus =
+    document.getElementById("windSourceStatus");
+
+const windDirectionSlider =
+    document.getElementById("windDirection");
+
+const windSpeedSlider =
+    document.getElementById("windSpeed");
+
+const weatherTimestamp =
+    document.getElementById("weatherTimestamp");
+
+const dataWarning =
+    document.getElementById("dataWarning");
+
+let refreshTimer = null;
+let requestRunning = false;
+let requestVersion = 0;
+let lastEDFRData = null;
+
+let manualWind = {
+    direction: Number(windDirectionSlider.value),
+    speed: Number(windSpeedSlider.value)
+};
+
+// Status anzeigen
+
+function setWindStatus(message, color = "#b42318") {
+    windSourceStatus.textContent = message;
+    windSourceStatus.style.color = color;
+}
+
+// Fehlende Messwerte kennzeichnen
+
+function clearEDFRDisplay() {
+    edfrMeasurementTime = null;
+
+document.getElementById("weatherAge")
+    .textContent = "Datenalter: nicht verfügbar";
+document.getElementById("weatherAge")
+    .style.color = "#b42318";
+    document.getElementById("gustDisplay")
+    .textContent = "-- kt";
+    document.getElementById("speedDisplay")
+        .textContent = "--";
+
+    document.getElementById("windDisplay")
+        .textContent = "--";
+
+    document.getElementById("windInfo")
+        .textContent = "WIND --";
+
+    document.getElementById("crosswindDisplay")
+        .textContent = "--";
+
+    document.getElementById("crosswindSide")
+        .textContent = "Keine Messdaten";
+
+    document.getElementById("headwindDisplay")
+        .textContent = "--";
+
+    document.getElementById("headwindTitle")
+        .textContent = "WINDKOMPONENTE";
+
+    document.getElementById("headwindDetail")
+        .textContent = "Keine Messdaten";
+
+    document.getElementById("windArrow")
+        .style.display = "none";
+
+    document.getElementById("temperatureDisplay")
+        .textContent = "-- °C";
+
+    document.getElementById("dewpointDisplay")
+        .textContent = "-- °C";
+
+    document.getElementById("spreadDisplay")
+        .textContent = "-- °C";
+
+    document.getElementById("pressureDisplay")
+        .textContent = "--";
+}
+// Open-Meteo-Wetteranzeigen zurücksetzen
+function clearOpenMeteoDisplay() {
+
+    clearEDFRDisplay();
+
+    openMeteoMeasurementTime = null;
+
+    weatherTimestamp.textContent =
+        "Open-Meteo Modellzeit: nicht verfügbar";
+
+    dataWarning.textContent = "";
+
+}
+// JSON-Daten prüfen
+
+function validateEDFRData(data) {
+
+    if (!data || typeof data !== "object") {
+        throw new Error("Ungültige API-Antwort");
+    }
+
+    const fields = [
+        "wind_dir",
+        "wind_speed",
+        "wind_gust",
+        "temp",
+        "dewpoint",
+        "bar"
+    ];
+
+    for (const field of fields) {
+
+        if (
+            typeof data[field] !== "number" ||
+            !Number.isFinite(data[field])
+        ) {
+            throw new Error(
+                "Ungültiger Messwert: " + field
+            );
+        }
+    }
+
+    if (
+        data.wind_dir < 0 ||
+        data.wind_dir > 360 ||
+        data.wind_speed < 0 ||
+        data.wind_speed > 200 ||
+        data.wind_gust < 0 ||
+        data.wind_gust > 250 ||
+        data.bar <= 0
+    ) {
+        throw new Error("Messwerte außerhalb des gültigen Bereichs");
+    }
+
+    if (
+        typeof data.generated !== "string" ||
+        !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/
+            .test(data.generated)
+    ) {
+        throw new Error("Ungültiger Messzeitpunkt");
+    }
+
+    return data;
+}
+
+// EDFR-Daten abrufen
+
+async function fetchEDFRWeather() {
+
+    if (
+        windSource.value !== "edfr" ||
+        requestRunning
+    ) {
+        return;
+    }
+
+    requestRunning = true;
+
+    const currentVersion = requestVersion;
+
+    setWindStatus("EDFR: Wetterdaten werden geladen ...",
+                  "#667085");
+
+    try {
+
+        const response = await fetch(EDFR_API, {
+            cache: "no-cache"
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "HTTP-Fehler " + response.status
+            );
+        }
+
+        const data = validateEDFRData(
+            await response.json()
+        );
+
+        // Manuelle Eingabe niemals überschreiben
+
+        if (
+            windSource.value !== "edfr" ||
+            currentVersion !== requestVersion
+        ) {
+            return;
+        }
+
+        lastEDFRData = data;
+        document.getElementById("gustDisplay")
+    .textContent =
+    
+    data.wind_gust.toFixed(1) + " kt";
+        windDirectionSlider.value =
+            data.wind_dir % 360;
+
+        windSpeedSlider.value =
+            data.wind_speed;
+
+        document.getElementById("windArrow")
+            .style.display = "";
+
+        update();
+
+        updateWeatherDetails(data);
+
+        weatherTimestamp.textContent =
+    "EDFR-Messung: " +
+    formatEDFRTime(data.generated);
+        edfrMeasurementTime = parseEDFRTime(data.generated);
+
+updateWeatherAge();
+        dataWarning.textContent =
+            "EDFR-MESSWERTE – KEINE ECHTZEITDATEN";
+
+        setWindStatus(
+            "EDFR: Gespeicherte Messwerte geladen",
+            "#159447"
+        );
+
+    } catch (error) {
+
+        console.error("EDFR-Fehler:", error);
+
+        if (
+            windSource.value === "edfr" &&
+            currentVersion === requestVersion
+        ) {
+
+            clearEDFRDisplay();
+
+            weatherTimestamp.textContent =
+                "Messzeitpunkt: nicht verfügbar";
+
+            dataWarning.textContent =
+                "KEINE GUELTIGEN EDFR-MESSDATEN";
+
+            setWindStatus(
+                "EDFR: Wetterdaten nicht verfuegbar"
+            );
+        }
+
+    } finally {
+
+        requestRunning = false;
+    }
+}
+
+// Betriebsart wechseln
+function updateRunwayVisibility() {
+    const edfr = windSource.value === "edfr";
+    document.getElementById("runwayLabels").style.display = edfr ? "" : "none";
+    document.getElementById("runwayImage").style.display = edfr ? "" : "none";
+    document.getElementById("selectedRunway").style.display = windSource.value === "airport" && selectedRunway ? "" : "none";
+}
+// Wetterwarnung an die Datenquelle anpassen
+
+function updateWeatherNotice() {
+
+    const title =
+        document.getElementById("weatherNoticeTitle");
+
+    const text =
+        document.getElementById("weatherNoticeText");
+
+    if (windSource.value === "edfr") {
+
+        title.textContent =
+            "⚠️ Keine Echtzeit-Wetterdaten";
+
+        text.textContent =
+            "EDFR-Messwerte werden etwa alle 20 Minuten " +
+            "aktualisiert. Abweichungen von den tatsächlichen " +
+            "Wetterbedingungen sind möglich. Nicht für " +
+            "flugbetriebliche Entscheidungen verwenden.";
+
+    } else if (windSource.value === "airport") {
+
+        title.textContent =
+            "⚠️ Wettermodellvorhersage – keine Echtzeitmessung";
+
+        text.textContent =
+            "Die angezeigten Wetterdaten stammen aus " +
+            "numerischen Wettermodellen von Open-Meteo. " +
+            "Sie können von den tatsächlichen Bedingungen " +
+            "am Flugplatz abweichen. Nicht für " +
+            "flugbetriebliche Entscheidungen verwenden.";
+
+    } else {
+
+        title.textContent =
+            "⚠️ Manuell eingestellte Winddaten";
+
+        text.textContent =
+            "Windrichtung und Windgeschwindigkeit wurden " +
+            "manuell eingestellt. Diese Werte sind keine " +
+            "aktuellen Wetterdaten und dienen ausschließlich " +
+            "zu Demonstrations- und Ausbildungszwecken.";
+    }
+}
+function updateWindSource() {
+    updateWeatherNotice();
+
+
+    requestVersion++;
+
+    const manual = windSource.value !== "edfr";
+document.getElementById("airportPanel").hidden = windSource.value !== "airport";
+    updateRunwayVisibility();
+    windDirectionSlider.disabled = !manual;
+    windSpeedSlider.disabled = !manual;
+
+    if (refreshTimer !== null) {
+
+        clearInterval(refreshTimer);
+        refreshTimer = null;
+    }
+// Open-Meteo alle 15 Minuten aktualisieren
+if (windSource.value === "airport") {
+
+    refreshTimer = setInterval(() => {
+
+        if (selectedAirport) {
+            refreshAirportWeather(selectedAirport);
+        }
+
+    }, 15 * 60 * 1000);
+
+}
+    if (manual) {
+
+        document.getElementById("gustDisplay")
+    .textContent = "-- kt";
+    windDirectionSlider.value =
+            manualWind.direction;
+
+        windSpeedSlider.value =
+            manualWind.speed;
+
+        document.getElementById("windArrow")
+            .style.display = "";
+
+        dataWarning.textContent = windSource.value === "airport"
+            ? "FLUGPLATZ – MANUELLE TESTWINDWERTE"
+            : "MANUELL EINGESTELLTE WINDDATEN";
+
+        weatherTimestamp.textContent =
+            "Datenquelle: manuelle Eingabe";
+
+        setWindStatus(
+            windSource.value === "airport" ? "Flugplatzmodus: Testwindwerte" : "Manuelle Winddaten aktiv",
+            "#159447"
+        );
+
+        update();
+
+    } else {
+
+        clearEDFRDisplay();
+
+        dataWarning.textContent =
+            "EDFR-DATEN WERDEN GELADEN";
+
+        weatherTimestamp.textContent =
+            "Messzeitpunkt: noch keine Daten";
+
+        fetchEDFRWeather();
+
+        refreshTimer = setInterval(
+            fetchEDFRWeather,
+            REFRESH_INTERVAL
+        );
+    }
+}
+
+// Manuelle Werte merken
+
+windDirectionSlider.addEventListener(
+    "input",
+    () => {
+        if (windSource.value !== "edfr") {
+            manualWind.direction =
+                Number(windDirectionSlider.value);
+        }
+    }
+);
+
+windSpeedSlider.addEventListener(
+    "input",
+    () => {
+        if (windSource.value !== "edfr") {
+            manualWind.speed =
+                Number(windSpeedSlider.value);
+        }
+    }
+);
+
+windSource.addEventListener(
+    "change",
+    updateWindSource
+);
+
+// ICAO-Suche aus lokaler airports.json
+let airports=[];
+let selectedAirport=null;
+let selectedRunway=null;
+const airportSearch=document.getElementById("airportSearch");
+const airportResults=document.getElementById("airportResults");
+const airportRunway=document.getElementById("airportRunway");
+const airportStatus=document.getElementById("airportStatus");
+
+function updateSelectedRunway(heading) {
+    const group=document.getElementById("selectedRunway");
+    if (windSource.value !== "airport" || !selectedRunway || !Number.isFinite(selectedRunway.trueBearingDeg)) {
+        group.style.display="none";return;
+    }
+    group.style.display="";
+    const bearing=selectedRunway.trueBearingDeg;
+    const rel=(bearing-heading)*Math.PI/180;
+    const x1=200+130*Math.sin(rel),y1=200-130*Math.cos(rel);
+    const x2=400-x1,y2=400-y1;
+    const line=document.getElementById("selectedRunwayLine");
+    line.setAttribute("x1",x1);line.setAttribute("y1",y1);
+    line.setAttribute("x2",x2);line.setAttribute("y2",y2);
+    for(const [id,x,y,text] of [
+["selectedRunwayNear",200-118*Math.sin(rel),200+118*Math.cos(rel),selectedRunway.ends[0]],
+["selectedRunwayFar",200+118*Math.sin(rel),200-118*Math.cos(rel),selectedRunway.ends[1]]
+    ]) {
+      const el=document.getElementById(id);el.setAttribute("x",x);el.setAttribute("y",y);el.textContent=text||"?";
+    }
+}
+// MAG- UND TRUE-PISTENAUSRICHTUNG ANZEIGEN
+
+function updateRunwayBearings() {
+
+    const magDisplay =
+        document.getElementById("runwayMag");
+
+    const trueDisplay =
+        document.getElementById("runwayTrue");
+
+    const variationDisplay =
+        document.getElementById("runwayVariation");
+
+    // Keine Piste ausgewählt
+
+    if (!selectedRunway || !selectedAirport) {
+
+        magDisplay.textContent = "MAG: --°";
+        trueDisplay.textContent = "TRUE: --°";
+        variationDisplay.textContent = "Missweisung: --";
+
+        return;
+    }
+
+    const trueBearing = selectedRunway.trueBearingDeg;
+
+    // Originaldaten der ausgewählten Piste suchen
+
+    const originalRunway = selectedAirport.runways.find(r =>
+        r.ends?.includes(selectedRunway.ends[0]) &&
+        r.ends?.includes(selectedRunway.ends[1])
+    );
+
+    const variation = originalRunway?.magneticVariationDeg;
+
+    // Geografische Ausrichtung
+
+    trueDisplay.textContent =
+        "TRUE: " + trueBearing.toFixed(1) + "°";
+
+    // Prüfen, ob Missweisung bekannt ist
+
+    if (!Number.isFinite(variation)) {
+
+        magDisplay.textContent = "MAG: nicht verfügbar";
+        variationDisplay.textContent =
+            "Missweisung: unbekannt";
+
+        return;
+    }
+
+    // Magnetische Ausrichtung berechnen
+
+    const magneticBearing =
+        (trueBearing - variation + 360) % 360;
+
+    magDisplay.textContent =
+        "MAG: " + magneticBearing.toFixed(1) + "°";
+
+    variationDisplay.textContent =
+        "Missweisung: " +
+        Math.abs(variation).toFixed(1) + "° " +
+        (variation >= 0 ? "Ost" : "West");
+}
+// OPEN-METEO: WETTERDATEN FÜR AUSGEWÄHLTEN FLUGPLATZ
+
+async function fetchAirportWeather(airport) {
+
+    if (!airport || !airport.coordinates) {
+        throw new Error("Keine Flugplatzkoordinaten vorhanden");
+    }
+
+    const lat = airport.coordinates.lat;
+    const lon = airport.coordinates.lon;
+
+    const url = new URL(
+        "https://api.open-meteo.com/v1/forecast"
+    );
+
+    url.searchParams.set("latitude", lat);
+    url.searchParams.set("longitude", lon);
+
+    url.searchParams.set(
+        "current",
+        [
+            "wind_speed_10m",
+            "wind_direction_10m",
+            "wind_gusts_10m",
+            "temperature_2m",
+            "dew_point_2m",
+            "pressure_msl"
+        ].join(",")
+    );
+
+    url.searchParams.set("wind_speed_unit", "kn");
+    url.searchParams.set("timezone", "auto");
+    url.searchParams.set("models", "best_match");
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(
+            "Open-Meteo HTTP-Fehler: " + response.status
+        );
+    }
+
+    const data = await response.json();
+
+    if (!data.current) {
+        throw new Error("Keine Wetterdaten verfügbar");
+    }
+
+    return data;
+}
+// Open-Meteo-Wetterdaten aktualisieren
+function refreshAirportWeather(a) {
+const airportRequestVersion = requestVersion;
+
+setWindStatus(
+    "Open-Meteo: Wetterdaten werden geladen ...",
+    "#667085"
+);
+
+fetchAirportWeather(a)
+    .then(data => {
+
+        // Verhindert die Übernahme veralteter Antworten
+        if (
+            windSource.value !== "airport" ||
+            selectedAirport !== a ||
+            requestVersion !== airportRequestVersion
+        ) {
+            return;
+        }
+
+        const w = data.current;
+        // Open-Meteo-Modellzeit in UTC umrechnen
+if (w.time && Number.isFinite(data.utc_offset_seconds)) {
+
+    openMeteoMeasurementTime = new Date(
+        Date.parse(w.time + "Z") -
+        data.utc_offset_seconds * 1000
+    );
+
+} else {
+
+    openMeteoMeasurementTime = null;
+
+}
+        // Winddaten prüfen
+        if (
+            !Number.isFinite(w.wind_direction_10m) ||
+            !Number.isFinite(w.wind_speed_10m)
+        ) {
+            throw new Error("Ungültige Winddaten");
+        }
+
+        // Windrichtung TRUE
+        windDirectionSlider.value =
+            Math.round(w.wind_direction_10m) % 360;
+
+        // Windgeschwindigkeit in Knoten
+        windSpeedSlider.max = Math.max(
+            50,
+            Math.ceil(w.wind_speed_10m)
+        );
+
+        windSpeedSlider.value = w.wind_speed_10m;
+
+        // Windböen
+        document.getElementById("gustDisplay")
+            .textContent =
+            Number.isFinite(w.wind_gusts_10m)
+                ? w.wind_gusts_10m.toFixed(1) + " kt"
+                : "-- kt";
+
+        // Temperatur und Taupunkt
+        const temp = w.temperature_2m;
+        const dew = w.dew_point_2m;
+
+        document.getElementById("temperatureDisplay")
+            .textContent =
+            Number.isFinite(temp)
+                ? temp.toFixed(1) + " °C"
+                : "-- °C";
+
+        document.getElementById("dewpointDisplay")
+            .textContent =
+            Number.isFinite(dew)
+                ? dew.toFixed(1) + " °C"
+                : "-- °C";
+
+        document.getElementById("spreadDisplay")
+            .textContent =
+            Number.isFinite(temp) && Number.isFinite(dew)
+                ? (temp - dew).toFixed(1) + " °C"
+                : "-- °C";
+
+        // Luftdruck
+        document.getElementById("pressureDisplay")
+            .textContent =
+            Number.isFinite(w.pressure_msl)
+                ? w.pressure_msl.toFixed(1) + " hPa"
+                : "--";
+
+        // Zeitpunkt der Modellwerte
+        weatherTimestamp.textContent =
+            "Open-Meteo Modellzeit: " +
+            (w.time || "unbekannt");
+
+        updateWeatherAge();
+
+        dataWarning.textContent =
+            "OPEN-METEO – MODELLVORHERSAGE";
+
+        setWindStatus(
+            "Open-Meteo: Wetterdaten geladen",
+            "#159447"
+        );
+
+        document.getElementById("windArrow")
+            .style.display = "";
+
+        // Windrose und Windkomponenten aktualisieren
+        update();
+
+    })
+    .catch(error => {
+
+        console.error("Open-Meteo Fehler:", error);
+
+       if (
+    windSource.value === "airport" &&
+    selectedAirport === a &&
+    requestVersion === airportRequestVersion
+) {
+
+    // Letzte gültige Wetterwerte beibehalten
+    setWindStatus(
+        "Open-Meteo: Aktualisierung fehlgeschlagen – letzte Wetterwerte werden angezeigt",
+        "#b42318"
+    );
+
+    // Datenalter weiter aktualisieren
+    updateWeatherAge();
+}
+    });
+}
+
+function selectAirport(a) {
+    selectedAirport=a;
+    clearOpenMeteoDisplay();
+    refreshAirportWeather(a);
+    // Open-Meteo-Wetterdaten abrufen (Test)
+
+// Open-Meteo-Wetterdaten übernehmen
+
+
+    airportSearch.value=a.icao+" – "+a.name;
+    airportResults.replaceChildren();
+    airportSearch.setAttribute("aria-expanded","false");
+    document.getElementById("airportSubtitle").textContent=a.name+" ("+a.icao+")";
+    airportRunway.replaceChildren();
+    const options=[];
+    for(const r of a.runways||[]) {
+      if(r.status==="closed" || !Array.isArray(r.ends) || !r.ends.every(Boolean) || !Number.isFinite(r.trueBearingDeg)) continue;
+      for(let side=0;side<2;side++) {
+        const opt=document.createElement("option");
+        const bearing=(r.trueBearingDeg+180*side)%360;
+        opt.value=options.length;
+        // Magnetische Pistenausrichtung ermitteln
+const variation = r.magneticVariationDeg;
+
+let magneticBearing = null;
+
+if (Number.isFinite(r.magneticBearingDeg)) {
+    magneticBearing =
+        (r.magneticBearingDeg + 180 * side) % 360;
+}
+else if (Number.isFinite(variation)) {
+    magneticBearing =
+        (bearing - variation + 360) % 360;
+}
+
+// Pistenauswahl beschriften
+opt.textContent = magneticBearing !== null
+    ? r.ends[side] + " – " + magneticBearing.toFixed(1) + "° MAG"
+    : r.ends[side] + " – MAG unbekannt";
+        options.push({ends:side===0?r.ends:[r.ends[1],r.ends[0]],trueBearingDeg:bearing});
+        airportRunway.appendChild(opt);
+      }
+    }
+    airportRunway._options=options;
+    airportRunway.disabled=options.length===0;
+    if(!options.length) {
+       const opt=document.createElement("option");opt.textContent="Keine vollständigen Pistendaten";airportRunway.appendChild(opt);
+       selectedRunway=null;airportStatus.textContent="Pistenausrichtung fehlt – kein Pistenbalken";
+    } else {
+       selectedRunway=options[0];airportStatus.textContent=options.length+" Betriebsrichtungen verfügbar";
+       document.getElementById("heading").value=Math.round(selectedRunway.trueBearingDeg);
+    }
+    
+    update();
+}
+airportRunway.addEventListener("change",()=>{
+    selectedRunway=airportRunway._options[Number(airportRunway.value)]||null;
+    if(selectedRunway)document.getElementById("heading").value=Math.round(selectedRunway.trueBearingDeg);
+
+    update();
+});
+airportSearch.addEventListener("input",()=>{
+    selectedAirport=null;selectedRunway=null;updateRunwayVisibility();
+    const query=airportSearch.value.trim().toLocaleLowerCase("de");
+    airportResults.replaceChildren();
+    if(!query) {airportSearch.setAttribute("aria-expanded","false");return;}
+    const matches=airports.filter(a=>a.icao.toLowerCase().includes(query)||a.name.toLocaleLowerCase("de").includes(query)||(a.municipality||"").toLocaleLowerCase("de").includes(query)).slice(0,12);
+    for(const a of matches) {
+        const li=document.createElement("li"),button=document.createElement("button");
+        button.type="button";button.textContent=a.icao+" – "+a.name;
+        button.addEventListener("click",()=>selectAirport(a));
+        li.appendChild(button);airportResults.appendChild(li);
+    }
+    airportSearch.setAttribute("aria-expanded",matches.length?"true":"false");
+    airportStatus.textContent=matches.length?"Flugplatz aus Vorschlägen auswählen":"Keine Treffer";
+});
+fetch("./airports.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()})
+ .then(d=>{if(!Array.isArray(d.airports))throw Error("Ungültige Datenbank");airports=d.airports;airportStatus.textContent=airports.length+" Flugplätze geladen";})
+ .catch(e=>{airportStatus.textContent="airports.json konnte nicht geladen werden. Bitte über lokalen Webserver oder GitHub Pages öffnen.";console.error(e)});
+windSource.addEventListener("change",()=>{
+    if(windSource.value!=="airport")document.getElementById("airportSubtitle").textContent="Flugplatz Rothenburg EDFR";
+    else if(selectedAirport)document.getElementById("airportSubtitle").textContent=selectedAirport.name+" ("+selectedAirport.icao+")";
+    else document.getElementById("airportSubtitle").textContent="Flugplatz auswählen";
+});
+// Beim Start EDFR verwenden
+
+updateWindSource();
+// ZUSAETZLICHE WETTERDATEN
+
+function updateWeatherDetails(data) {
+
+    const tempC = (data.temp - 32) * 5 / 9;
+    const dewC = (data.dewpoint - 32) * 5 / 9;
+    const spread = tempC - dewC;
+
+    document.getElementById("temperatureDisplay")
+        .textContent = tempC.toFixed(1) + " °C";
+
+    document.getElementById("dewpointDisplay")
+        .textContent = dewC.toFixed(1) + " °C";
+
+    document.getElementById("spreadDisplay")
+        .textContent = spread.toFixed(1) + " °C";
+
+    const pressureHPa = data.bar * 33.8639;
+
+document.getElementById("pressureDisplay")
+    .textContent =
+    pressureHPa.toFixed(1) + " hPa";
+}
+// Datenalter jede Minute aktualisieren
+
+setInterval(updateWeatherAge, 60000);
+// START
+
+update();
+
+
+</script>
+
+</body>
+</html>
