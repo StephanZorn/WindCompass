@@ -1641,7 +1641,24 @@
       },
       "elevationFt": 778.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "EDBX-RWY-05-23",
+          "ends": [
+            "05",
+            "23"
+          ],
+          "magneticBearingDeg": 53,
+          "magneticVariationDeg": 5.4447,
+          "trueBearingDeg": 58.4447,
+          "lengthM": 730,
+          "widthM": 40,
+          "surface": "GRS",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "DFS AIP VFR aerodrome chart (MAG, dimensions); TRUE calculated with WMM2025 for 2026-12-24"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -1657,7 +1674,40 @@
       },
       "elevationFt": 105.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "EDBY-RWY-15-33",
+          "ends": [
+            "15",
+            "33"
+          ],
+          "magneticBearingDeg": 145,
+          "magneticVariationDeg": 5.3498,
+          "trueBearingDeg": 150.3498,
+          "lengthM": 900,
+          "widthM": 50,
+          "surface": "GRS",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "DFS AIP VFR aerodrome chart (MAG, dimensions); TRUE calculated with WMM2025 for 2026-12-24"
+        },
+        {
+          "id": "EDBY-RWY-10-28",
+          "ends": [
+            "10",
+            "28"
+          ],
+          "magneticBearingDeg": 95,
+          "magneticVariationDeg": 5.3498,
+          "trueBearingDeg": 100.3498,
+          "lengthM": 550,
+          "widthM": 30,
+          "surface": "GRS",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "DFS AIP VFR aerodrome chart (MAG, dimensions); TRUE calculated with WMM2025 for 2026-12-24"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -1673,7 +1723,24 @@
       },
       "elevationFt": 331.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "EDBZ-RWY-07-25",
+          "ends": [
+            "07",
+            "25"
+          ],
+          "magneticBearingDeg": 73,
+          "magneticVariationDeg": 5.2202,
+          "trueBearingDeg": 78.2202,
+          "lengthM": 850,
+          "widthM": 50,
+          "surface": "GRS",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "DFS AIP VFR aerodrome chart (MAG, dimensions); TRUE calculated with WMM2025 for 2026-12-24"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -1796,7 +1863,24 @@
       },
       "elevationFt": 673.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "EDCH-RWY-09-27",
+          "ends": [
+            "09",
+            "27"
+          ],
+          "magneticBearingDeg": 85,
+          "magneticVariationDeg": 4.7655,
+          "trueBearingDeg": 89.7655,
+          "lengthM": 740,
+          "widthM": 30,
+          "surface": "GRS",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "DFS AIP VFR aerodrome chart (MAG, dimensions); TRUE calculated with WMM2025 for 2026-12-24"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -1812,7 +1896,24 @@
       },
       "elevationFt": 486.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "EDCI-RWY-10-28",
+          "ends": [
+            "10",
+            "28"
+          ],
+          "magneticBearingDeg": 102,
+          "magneticVariationDeg": 5.35,
+          "trueBearingDeg": 107.35,
+          "lengthM": 900,
+          "widthM": 40,
+          "surface": "GRS",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "DFS AIP VFR aerodrome chart (MAG, dimensions); TRUE calculated with WMM2025 for 2026-12-24"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -1860,7 +1961,24 @@
       },
       "elevationFt": 95.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "EDCL-RWY-17-35",
+          "ends": [
+            "17",
+            "35"
+          ],
+          "magneticBearingDeg": 174,
+          "magneticVariationDeg": 4.8677,
+          "trueBearingDeg": 178.8677,
+          "lengthM": 610,
+          "widthM": 25,
+          "surface": "GRS",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "DFS AIP VFR aerodrome chart (MAG, dimensions); TRUE calculated with WMM2025 for 2026-12-24"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -1983,7 +2101,24 @@
       },
       "elevationFt": 525.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "EDCQ-RWY-11-29",
+          "ends": [
+            "11",
+            "29"
+          ],
+          "magneticBearingDeg": 103,
+          "magneticVariationDeg": 4.6355,
+          "trueBearingDeg": 107.6355,
+          "lengthM": 1050,
+          "widthM": 50,
+          "surface": "GRS",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "DFS AIP VFR aerodrome chart (MAG, dimensions); TRUE calculated with WMM2025 for 2026-12-24"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -2925,20 +3060,23 @@
       "elevationFt": 1309.0,
       "type": "airfield",
       "runways": [
-  {
-    "id": "EDFR-RWY",
-    "ends": ["02", "20"],
-    "magneticBearingDeg": 24,
-    "magneticVariationDeg": 4,
-    "trueBearingDeg": 28,
-    "lengthM": 950,
-    "widthM": 20,
-    "surface": "ASPH",
-    "status": "open",
-    "verifiedAt": null,
-    "source": "Manuell ergänzt – Ausrichtung prüfen"
-  }
-],
+        {
+          "id": "EDFR-RWY",
+          "ends": [
+            "02",
+            "20"
+          ],
+          "magneticBearingDeg": 24,
+          "magneticVariationDeg": 4,
+          "trueBearingDeg": 28,
+          "lengthM": 950,
+          "widthM": 20,
+          "surface": "ASPH",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "Manuell ergänzt – Ausrichtung prüfen"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -9735,7 +9873,26 @@
       },
       "elevationFt": 105.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESFA-04-22",
+          "ends": [
+            "04",
+            "22"
+          ],
+          "trueBearingDeg": 40.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 830,
+          "widthM": 40,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Runway designator x 10 used as TRUE proxy; magnetic variation unknown; approximate only",
+          "source": "LFV eAIP AD 1.1 (runway designator, dimensions and surface); true bearing NOT verified"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -9782,7 +9939,26 @@
       },
       "elevationFt": 30.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESFS-17-35",
+          "ends": [
+            "17",
+            "35"
+          ],
+          "trueBearingDeg": 170.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 600,
+          "widthM": 25,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -9798,7 +9974,26 @@
       },
       "elevationFt": 415.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGA-06-24",
+          "ends": [
+            "06",
+            "24"
+          ],
+          "trueBearingDeg": 60.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 760,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -9845,7 +10040,26 @@
       },
       "elevationFt": null,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGD-04-22",
+          "ends": [
+            "04",
+            "22"
+          ],
+          "trueBearingDeg": 40.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 675,
+          "widthM": 50,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -9861,7 +10075,44 @@
       },
       "elevationFt": 588.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGE-04L-22R",
+          "ends": [
+            "04L",
+            "22R"
+          ],
+          "trueBearingDeg": 40.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 800,
+          "widthM": 18,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Runway designator x 10 used as TRUE proxy; magnetic variation unknown; approximate only",
+          "source": "LFV eAIP AD 1.1 (runway designator, dimensions and surface); true bearing NOT verified"
+        },
+        {
+          "id": "LFV-AD1.1-ESGE-04R-22L",
+          "ends": [
+            "04R",
+            "22L"
+          ],
+          "trueBearingDeg": 40.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 800,
+          "widthM": 50,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Runway designator x 10 used as TRUE proxy; magnetic variation unknown; approximate only",
+          "source": "LFV eAIP AD 1.1 (runway designator, dimensions and surface); true bearing NOT verified"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -9877,7 +10128,26 @@
       },
       "elevationFt": 36.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGF-09-27",
+          "ends": [
+            "09",
+            "27"
+          ],
+          "trueBearingDeg": 90.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 700,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -9924,7 +10194,26 @@
       },
       "elevationFt": null,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGH-18-36",
+          "ends": [
+            "18",
+            "36"
+          ],
+          "trueBearingDeg": 180.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 900,
+          "widthM": 70,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Runway designator x 10 used as TRUE proxy; magnetic variation unknown; approximate only",
+          "source": "LFV eAIP AD 1.1 (runway designator, dimensions and surface); true bearing NOT verified"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -9940,7 +10229,26 @@
       },
       "elevationFt": 223.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGI-01-19",
+          "ends": [
+            "01",
+            "19"
+          ],
+          "trueBearingDeg": 10.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 600,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10063,7 +10371,26 @@
       },
       "elevationFt": null,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGM-06-24",
+          "ends": [
+            "06",
+            "24"
+          ],
+          "trueBearingDeg": 60.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 680,
+          "widthM": 35,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10079,7 +10406,26 @@
       },
       "elevationFt": 259.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGN-12-30",
+          "ends": [
+            "12",
+            "30"
+          ],
+          "trueBearingDeg": 120.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 600,
+          "widthM": 40,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10095,7 +10441,26 @@
       },
       "elevationFt": 318.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGO-04-22",
+          "ends": [
+            "04",
+            "22"
+          ],
+          "trueBearingDeg": 40.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 890,
+          "widthM": 30,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10187,7 +10552,26 @@
       },
       "elevationFt": 115.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGS-03-21",
+          "ends": [
+            "03",
+            "21"
+          ],
+          "trueBearingDeg": 30.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 900,
+          "widthM": 53,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10234,7 +10618,26 @@
       },
       "elevationFt": 167.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGU-03-21",
+          "ends": [
+            "03",
+            "21"
+          ],
+          "trueBearingDeg": 30.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 655,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10250,7 +10653,44 @@
       },
       "elevationFt": 5.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGV-06-24",
+          "ends": [
+            "06",
+            "24"
+          ],
+          "trueBearingDeg": 60.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 600,
+          "widthM": 22,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        },
+        {
+          "id": "LFV-AD1.1-ESGV-12-30",
+          "ends": [
+            "12",
+            "30"
+          ],
+          "trueBearingDeg": 120.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 560,
+          "widthM": 40,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10266,7 +10706,26 @@
       },
       "elevationFt": 151.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESGY-01-19",
+          "ends": [
+            "01",
+            "19"
+          ],
+          "trueBearingDeg": 10.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 690,
+          "widthM": 50,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10533,7 +10992,24 @@
       },
       "elevationFt": 1608.0,
       "type": "airport",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-ESKS-15-33",
+          "ends": [
+            "15",
+            "33"
+          ],
+          "trueBearingDeg": 147.0,
+          "magneticBearingDeg": 142.0,
+          "magneticVariationDeg": 5.0,
+          "lengthM": null,
+          "widthM": null,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "source": "LFV eAIP ESKS AD Chart 22 JAN 2026; MAG 142/322; TRUE 147 approximate from chart VAR 5 E (2020), not current WMM"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10549,7 +11025,44 @@
       },
       "elevationFt": 296.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESME-12-30",
+          "ends": [
+            "12",
+            "30"
+          ],
+          "trueBearingDeg": 120.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 799,
+          "widthM": 20,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        },
+        {
+          "id": "LFV-AD1.1-ESME-06-24",
+          "ends": [
+            "06",
+            "24"
+          ],
+          "trueBearingDeg": 60.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 450,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10793,7 +11306,26 @@
       },
       "elevationFt": 480.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESMU-03-21",
+          "ends": [
+            "03",
+            "21"
+          ],
+          "trueBearingDeg": 30.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 604,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10871,7 +11403,26 @@
       },
       "elevationFt": 540.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESMY-04-22",
+          "ends": [
+            "04",
+            "22"
+          ],
+          "trueBearingDeg": 40.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 915,
+          "widthM": 15,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10887,7 +11438,26 @@
       },
       "elevationFt": 27.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESMZ-15-33",
+          "ends": [
+            "15",
+            "33"
+          ],
+          "trueBearingDeg": 150.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 600,
+          "widthM": 23,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -10934,7 +11504,26 @@
       },
       "elevationFt": 423.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESNB-14-32",
+          "ends": [
+            "14",
+            "32"
+          ],
+          "trueBearingDeg": 140.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 820,
+          "widthM": 30,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -11012,7 +11601,26 @@
       },
       "elevationFt": 93.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESNH-12-30",
+          "ends": [
+            "12",
+            "30"
+          ],
+          "trueBearingDeg": 120.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 1320,
+          "widthM": 30,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Runway designator x 10 used as TRUE proxy; magnetic variation unknown; approximate only",
+          "source": "LFV eAIP AD 1.1 (runway designator, dimensions and surface); true bearing NOT verified"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -11884,7 +12492,26 @@
       },
       "elevationFt": 894.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESSG-01-19",
+          "ends": [
+            "01",
+            "19"
+          ],
+          "trueBearingDeg": 10.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 819,
+          "widthM": 30,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12221,7 +12848,26 @@
       },
       "elevationFt": 1480.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESUE-15-33",
+          "ends": [
+            "15",
+            "33"
+          ],
+          "trueBearingDeg": 150.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 1558,
+          "widthM": 30,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Runway designator x 10 used as TRUE proxy; magnetic variation unknown; approximate only",
+          "source": "LFV eAIP AD 1.1 (runway designator, dimensions and surface); true bearing NOT verified"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12268,7 +12914,26 @@
       },
       "elevationFt": 271.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESUH-10-28",
+          "ends": [
+            "10",
+            "28"
+          ],
+          "trueBearingDeg": 100.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 800,
+          "widthM": 23,
+          "surface": "GRAVEL",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12284,7 +12949,26 @@
       },
       "elevationFt": 310.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESUI-09-27",
+          "ends": [
+            "09",
+            "27"
+          ],
+          "trueBearingDeg": 90.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 795,
+          "widthM": 35,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12300,7 +12984,26 @@
       },
       "elevationFt": 446.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESUJ-14-32",
+          "ends": [
+            "14",
+            "32"
+          ],
+          "trueBearingDeg": 140.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 838,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12375,7 +13078,26 @@
       },
       "elevationFt": 500.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESUL-09-27",
+          "ends": [
+            "09",
+            "27"
+          ],
+          "trueBearingDeg": 90.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 620,
+          "widthM": 35,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12391,7 +13113,26 @@
       },
       "elevationFt": 200.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESUM-12-30",
+          "ends": [
+            "12",
+            "30"
+          ],
+          "trueBearingDeg": 120.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 800,
+          "widthM": 30,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12407,7 +13148,26 @@
       },
       "elevationFt": 1640.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESUO-18-36",
+          "ends": [
+            "18",
+            "36"
+          ],
+          "trueBearingDeg": 180.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 750,
+          "widthM": 20,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12485,7 +13245,26 @@
       },
       "elevationFt": null,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "SECONDARY-ESUS-12-30",
+          "ends": [
+            "12",
+            "30"
+          ],
+          "trueBearingDeg": 120.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 1200,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "Secondary sources Skyport / eFlight, not confirmed in LFV AD 1.1; runway dimensions unverified by operator"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12594,7 +13373,26 @@
       },
       "elevationFt": 315.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVA-15-33",
+          "ends": [
+            "15",
+            "33"
+          ],
+          "trueBearingDeg": 150.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 700,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12610,7 +13408,44 @@
       },
       "elevationFt": 69.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVB-09-27",
+          "ends": [
+            "09",
+            "27"
+          ],
+          "trueBearingDeg": 90.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 675,
+          "widthM": 30,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Runway designator x 10 used as TRUE proxy; magnetic variation unknown; approximate only",
+          "source": "LFV eAIP AD 1.1 (runway designator, dimensions and surface); true bearing NOT verified"
+        },
+        {
+          "id": "LFV-AD1.1-ESVB-16-34",
+          "ends": [
+            "16",
+            "34"
+          ],
+          "trueBearingDeg": 160.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 675,
+          "widthM": 30,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Runway designator x 10 used as TRUE proxy; magnetic variation unknown; approximate only",
+          "source": "LFV eAIP AD 1.1 (runway designator, dimensions and surface); true bearing NOT verified"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12626,7 +13461,26 @@
       },
       "elevationFt": 7.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVE-08-26",
+          "ends": [
+            "08",
+            "26"
+          ],
+          "trueBearingDeg": 80.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 800,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12642,7 +13496,26 @@
       },
       "elevationFt": 574.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVG-08-26",
+          "ends": [
+            "08",
+            "26"
+          ],
+          "trueBearingDeg": 80.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 600,
+          "widthM": 30,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12658,7 +13531,26 @@
       },
       "elevationFt": 643.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVH-18-36",
+          "ends": [
+            "18",
+            "36"
+          ],
+          "trueBearingDeg": 180.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 720,
+          "widthM": 15,
+          "surface": "GRAVEL",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12674,7 +13566,26 @@
       },
       "elevationFt": 148.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVK-15-33",
+          "ends": [
+            "15",
+            "33"
+          ],
+          "trueBearingDeg": 150.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 700,
+          "widthM": 40,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12690,7 +13601,44 @@
       },
       "elevationFt": 15.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVL-12-30",
+          "ends": [
+            "12",
+            "30"
+          ],
+          "trueBearingDeg": 120.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 720,
+          "widthM": 200,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        },
+        {
+          "id": "LFV-AD1.1-ESVL-07-25",
+          "ends": [
+            "07",
+            "25"
+          ],
+          "trueBearingDeg": 70.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 670,
+          "widthM": 200,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12706,7 +13654,26 @@
       },
       "elevationFt": null,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVM-16-34",
+          "ends": [
+            "16",
+            "34"
+          ],
+          "trueBearingDeg": 160.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 800,
+          "widthM": 23,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12722,7 +13689,26 @@
       },
       "elevationFt": 23.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVQ-07-25",
+          "ends": [
+            "07",
+            "25"
+          ],
+          "trueBearingDeg": 70.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 700,
+          "widthM": 50,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },
@@ -12738,7 +13724,44 @@
       },
       "elevationFt": 611.0,
       "type": "airfield",
-      "runways": [],
+      "runways": [
+        {
+          "id": "LFV-AD1.1-ESVS-14L-32R",
+          "ends": [
+            "14L",
+            "32R"
+          ],
+          "trueBearingDeg": 140.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 850,
+          "widthM": 35,
+          "surface": "GRASS",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        },
+        {
+          "id": "LFV-AD1.1-ESVS-14R-32L",
+          "ends": [
+            "14R",
+            "32L"
+          ],
+          "trueBearingDeg": 140.0,
+          "magneticBearingDeg": null,
+          "magneticVariationDeg": null,
+          "lengthM": 850,
+          "widthM": 16,
+          "surface": "ASP",
+          "status": "open",
+          "verifiedAt": null,
+          "bearingEstimated": true,
+          "bearingMethod": "Rounded runway number used as approximate TRUE heading; magnetic variation not included",
+          "source": "LFV eAIP AD 1.1, 26 NOV 2026 (runway ID, length, width, surface); TRUE heading estimated"
+        }
+      ],
       "source": "OurAirports airports.csv",
       "verifiedAt": null
     },

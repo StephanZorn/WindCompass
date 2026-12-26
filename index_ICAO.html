@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -622,6 +622,7 @@ input[type="range"] {
   <label for="airportRunway">Piste / Betriebsrichtung</label>
   <select id="airportRunway" disabled><option>Flugplatz auswählen</option></select>
   <div id="airportStatus" role="status" aria-live="polite">Flugplatzdaten werden geladen ...</div>
+  <small id="runwayEstimateNotice" hidden role="status">⚠️ Pistenausrichtung nur näherungsweise aus der Pistenbezeichnung abgeleitet. Windkomponenten sind Schätzwerte.</small>
   <small>Nur Demonstration. Flugplatzdaten sind nicht amtlich geprüft. Windwerte in diesem Modus manuell einstellen.</small>
 </div>
 <div class="control">
@@ -704,7 +705,25 @@ input[type="range"] {
     </p>
 
 </footer>
+<!-- RECHTLICHE INFORMATIONEN -->
 
+<div style="text-align:center; margin:20px 0; font-size:13px;">
+
+    <a href="https://acr-edfr.de/de_de/impressum/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Impressum
+    </a>
+
+    &nbsp; | &nbsp;
+
+    <a href="https://acr-edfr.de/de_de/datenschutzerklaerung/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Datenschutz
+    </a>
+
+</div>
 </div>
 
 <script>
@@ -818,6 +837,9 @@ function update() {
         document.getElementById("windSpeed").value
     );
 
+    const estimated = windSource.value === "airport" && selectedRunway?.bearingEstimated === true;
+    const approximation = ""; // Windkomponenten ohne ca.; Hinweis zur Pistenrichtung bleibt erhalten
+
     const angle =
         (windDirection - heading) * Math.PI / 180;
 
@@ -853,7 +875,7 @@ function update() {
 
     document.getElementById("crosswindDisplay")
         .textContent =
-        Math.abs(crosswind).toFixed(1) + " kt";
+        approximation + Math.abs(crosswind).toFixed(1) + " kt";
 
     let side = "Kein Seitenwind";
 
@@ -882,7 +904,7 @@ function update() {
         title.textContent = "HEADWIND";
 
         display.textContent =
-            headwind.toFixed(1) + " kt";
+            approximation + headwind.toFixed(1) + " kt";
 
         display.className = "value green";
 
@@ -893,7 +915,7 @@ function update() {
         title.textContent = "TAILWIND";
 
         display.textContent =
-            Math.abs(headwind).toFixed(1) + " kt";
+            approximation + Math.abs(headwind).toFixed(1) + " kt";
 
         display.className = "value red";
 
@@ -1428,6 +1450,10 @@ updateWeatherAge();
 }
 
 // Betriebsart wechseln
+function updateRunwayEstimateNotice() {
+    document.getElementById("runwayEstimateNotice").hidden =
+        !(windSource.value === "airport" && selectedRunway?.bearingEstimated === true);
+}
 function updateRunwayVisibility() {
     const edfr = windSource.value === "edfr";
     document.getElementById("runwayLabels").style.display = edfr ? "" : "none";
@@ -1488,6 +1514,7 @@ function updateWindSource() {
     const manual = windSource.value !== "edfr";
 document.getElementById("airportPanel").hidden = windSource.value !== "airport";
     updateRunwayVisibility();
+    updateRunwayEstimateNotice();
     windDirectionSlider.disabled = !manual;
     windSpeedSlider.disabled = !manual;
 
@@ -1895,10 +1922,12 @@ else if (Number.isFinite(variation)) {
 }
 
 // Pistenauswahl beschriften
-opt.textContent = magneticBearing !== null
-    ? r.ends[side] + " – " + magneticBearing.toFixed(1) + "° MAG"
-    : r.ends[side] + " – MAG unbekannt";
-        options.push({ends:side===0?r.ends:[r.ends[1],r.ends[0]],trueBearingDeg:bearing});
+opt.textContent = r.bearingEstimated === true
+    ? "RWY " + r.ends[side]
+    : magneticBearing !== null
+        ? r.ends[side] + " – " + magneticBearing.toFixed(1) + "° MAG"
+        : r.ends[side] + " – MAG unbekannt";
+        options.push({ends:side===0?r.ends:[r.ends[1],r.ends[0]],trueBearingDeg:bearing,bearingEstimated:r.bearingEstimated===true});
         airportRunway.appendChild(opt);
       }
     }
@@ -1912,16 +1941,18 @@ opt.textContent = magneticBearing !== null
        document.getElementById("heading").value=Math.round(selectedRunway.trueBearingDeg);
     }
     
+    updateRunwayEstimateNotice();
     update();
 }
 airportRunway.addEventListener("change",()=>{
     selectedRunway=airportRunway._options[Number(airportRunway.value)]||null;
     if(selectedRunway)document.getElementById("heading").value=Math.round(selectedRunway.trueBearingDeg);
 
+    updateRunwayEstimateNotice();
     update();
 });
 airportSearch.addEventListener("input",()=>{
-    selectedAirport=null;selectedRunway=null;updateRunwayVisibility();
+    selectedAirport=null;selectedRunway=null;updateRunwayVisibility();updateRunwayEstimateNotice();update();
     const query=airportSearch.value.trim().toLocaleLowerCase("de");
     airportResults.replaceChildren();
     if(!query) {airportSearch.setAttribute("aria-expanded","false");return;}
